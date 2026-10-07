@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.4",
+  "version": "2026.12.5",
   "files": {
     "parsers/linux/org.linux-passwd-password-changed.json": "517dbd5d01da1db5c0b598039ac66d4ab112a21846515e8a9dc6e6ae7ec800b5",
     "parsers/linux/org.linux-sshd-accepted.json": "cea4e1f7b7812f126a73e6cd51ef3a4fe7264363186bd6d8eb47ae41ece09755",
@@ -31,6 +31,9 @@
     "parsers/windows/org.windows-4733-admin-removed.json": "807113a68bf7d7ded0e9da22d721ad3a81fca0aa86f3ac2abbfcab25416bc207",
     "parsers/windows/org.windows-6005-system-start.json": "79b5279b9b9c418e36056c3ece89acee9a32df7ea23e06d863370f0cc12f1b4d",
     "parsers/windows/org.windows-6008-unexpected-shutdown.json": "47a1874e55ecdb76e89b33a18041949a75ef48e6b4ca16494316c4c1f496081a",
+    "policies/linux/org.linux-baseline.json": "e531eb8f0778301d45c8a829ace215b68de89e67883b69546c89371c3df63a43",
+    "policies/windows/org.cis-mssql-2019-2022.json": "429f8ad6782cdd4fd2c2df4ae92668c6cbee5352693b4faaeeee79ec287c96af",
+    "policies/windows/org.windows-baseline.json": "868759843b9615b365e536037d075c89d2adfa280e5c8a420d150ba28d42eb10",
     "rules/any/org.cve-.net-2b25c3bc.json": "56330b298ea0b831982b12630ade66ed4945ff11c67bc9cf2cdc165d68af8ed7",
     "rules/any/org.cve-.net-core-4cbd8065.json": "263ceac5c4b163e9a5fb631d1bd007288af28e96c0cd4df128d394c56efd0e60",
     "rules/any/org.cve-.net-sdk-cd2130e4.json": "bd71a0c55f2eda4976e3ab102608f38121e3e40334257abb038230c2466b2855",
