@@ -13,6 +13,9 @@ on:
       months:
         description: 'The latest N monthly security updates of Microsoft'
         default: '2'
+      ubuntu_limit:
+        description: 'CVEs asked at the Ubuntu security tracker (catch-up run: raise it, the backlog of CVEs it was never asked about is thousands)'
+        default: '1500'
 
 permissions:
   contents: read
@@ -31,8 +34,8 @@ jobs:
       matrix:
         include:
           - generator: cve        # the NVD, and what the Ubuntu tracker says of the packages
-            timeout: 60
-            command: python scripts/cve2feed.py --days "$DAYS" --watch 5
+            timeout: 120
+            command: python scripts/cve2feed.py --days "$DAYS" --watch 5 --ubuntu-limit "$UBUNTU_LIMIT"
             paths: data/cves.json rules/any/org.cve-*.json tests/fixtures/cve-*.json
           - generator: msrc       # the monthly security updates of Microsoft
             timeout: 30
@@ -41,6 +44,7 @@ jobs:
     env:
       DAYS: ${{ inputs.days || 4 }}
       MONTHS: ${{ inputs.months || 2 }}
+      UBUNTU_LIMIT: ${{ inputs.ubuntu_limit || 1500 }}
       NVD_API_KEY: ${{ matrix.generator == 'cve' && secrets.NVD_API_KEY || '' }}
     steps:
       - uses: actions/checkout@v4
