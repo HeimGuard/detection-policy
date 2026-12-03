@@ -1,0 +1,40 @@
+name: auto-merge
+
+# Merges a pull request into main (squash) as soon as the `validate` workflow passed on its head commit.
+# Runs from main with a write token and never checks out the code of the pull request.
+on:
+  workflow_run:
+    workflows: [validate]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    # a pull request run, or the run update-feed starts by hand (a pull request opened with GITHUB_TOKEN does not trigger `validate` itself)
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.event == 'pull_request' ||
+       (github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.head_branch == 'automation/feed-update'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          # only pull requests from a branch of this repository: never a fork
+          number=$(gh pr list --repo "$REPO" --state open --base main --head "$BRANCH" \
+            --json number,headRefOid,isCrossRepository,isDraft \
+            --jq "map(select(.headRefOid == \"$SHA\" and (.isCrossRepository | not) and (.isDraft | not))) | .[0].number // empty")
+          if [ -z "$number" ]; then
+            echo "No open pull request of $BRANCH at $SHA (changed since, a draft, from a fork or already merged): nothing to merge."
+            exit 0
+          fi
+          # --match-head-commit: refuses when a commit was pushed after the tests ran
+          gh pr merge "$number" --repo "$REPO" --squash --delete-branch --match-head-commit "$SHA"

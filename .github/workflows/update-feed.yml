@@ -109,6 +109,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write   # to start validate on the pull request branch
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -130,6 +131,7 @@ jobs:
           python scripts/feed.py build
           python scripts/feed.py check
       - name: Open a pull request
+        id: cpr
         uses: peter-evans/create-pull-request@v7
         with:
           branch: automation/feed-update
@@ -152,6 +154,12 @@ jobs:
             tests/fixtures
             manifest.json
           delete-branch: true
+      # A pull request opened with GITHUB_TOKEN does not trigger `validate`: start it by hand. When it passes, auto-merge.yml merges the pull request.
+      - name: Run validate on the pull request
+        if: ${{ steps.cpr.outputs.pull-request-number && steps.cpr.outputs.pull-request-operation != 'closed' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run validate.yml --ref automation/feed-update
       - name: Fail when a generator failed
         if: ${{ needs.generate.result != 'success' || needs.distro.result != 'success' }}
         run: |
