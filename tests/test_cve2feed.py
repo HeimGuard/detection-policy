@@ -35,7 +35,7 @@ class Aliases(unittest.TestCase):
     def test_the_aliases_are_valid(self):
         for key, entry in cve2feed.load_aliases().items():
             self.assertRegex(key, r"^[a-z0-9_.+~-]+:[a-z0-9_.+~-]+$")
-            for pattern in entry.get("names", []) + entry.get("dpkg", []):
+            for pattern in entry.get("names", []) + entry.get("dpkg", []) + entry.get("exclude", []):
                 re.compile(pattern)
             for example in entry.get("examples", []):
                 self.assertIn("Name", example)

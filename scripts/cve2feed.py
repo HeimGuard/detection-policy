@@ -266,7 +266,7 @@ def load_overrides():
 
 
 def load_aliases():
-    """data/aliases.json: {"nodejs:node.js": {"names": [regex], "dpkg": [regex], "examples": [{Name, Source}]}}, without its "_" comment."""
+    """data/aliases.json: {"nodejs:node.js": {"names": [regex], "dpkg": [regex], "exclude": [regex], "examples": [{Name, Source}]}}, without its "_" comment."""
     data = json.loads(ALIASES.read_text()) if ALIASES.exists() else {}
     return {k: v for k, v in data.items() if not k.startswith("_") and isinstance(v, dict)}
 
@@ -488,7 +488,7 @@ def alias_of(product):
     entry = {}
     for key, value in load_aliases().items():
         if key.split(":", 1)[1] == product:
-            for field in ("names", "dpkg", "examples"):
+            for field in ("names", "dpkg", "exclude", "examples"):
                 entry.setdefault(field, []).extend(value.get(field, []))
     return entry
 
@@ -516,6 +516,11 @@ def build_when(product, ranges, info, cids, fixes, select=False):
              {"all": [{"field": "SourcePackage", "op": "empty"}, {"field": "Name", "op": "matches", "value": dpkg_names}]}]
             if sources else [{"field": "Name", "op": "matches", "value": dpkg_names}])},
     ]
+    # A helper built from the source package of the product is not the product (xxd is built from vim: a device that has
+    # removed the editor and kept xxd has no vim, and the CVEs of the editor are not holes of the hexdump tool).
+    if alias.get("exclude"):
+        conds.append({"not": {"all": [{"field": "Source", "op": "eq", "value": "dpkg"},
+                                      {"field": "Name", "op": "matches", "value": alternatives(alias["exclude"])}]}})
     if select:
         return {"all": conds}
     # Debian / Ubuntu backport fixes without changing the upstream version: a changelog that names the CVE (the agent
