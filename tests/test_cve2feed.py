@@ -1,4 +1,5 @@
 """Unit tests of the CVE rule generator: python -m unittest discover -s tests -p 'test_*.py'"""
+import json
 import re
 import sys
 import unittest
@@ -34,7 +35,7 @@ class Aliases(unittest.TestCase):
     def test_the_aliases_are_valid(self):
         for key, entry in cve2feed.load_aliases().items():
             self.assertRegex(key, r"^[a-z0-9_.+~-]+:[a-z0-9_.+~-]+$")
-            for pattern in entry.get("names", []) + entry.get("dpkg", []):
+            for pattern in entry.get("names", []) + entry.get("dpkg", []) + entry.get("exclude", []):
                 re.compile(pattern)
             for example in entry.get("examples", []):
                 self.assertIn("Name", example)
@@ -406,6 +407,66 @@ class Watchlist(unittest.TestCase):
         self.assertEqual([], state.get("watched", []))
         self.assertIn("CVE-2026-7", state["cves"], "what came before the failure is kept")
 
+
+# What the changelog of the vim packages of server-git names as fixed (the agent sends it as ",CVE-1,CVE-2,").
+FIXED_CVES = ",CVE-2026-28417,CVE-2026-33412,CVE-2026-34982,CVE-2026-35177,CVE-2026-39881,CVE-2026-41411,CVE-2026-42307,CVE-2026-43961,CVE-2026-44656,CVE-2026-45130,CVE-2026-46483,CVE-2026-47162,CVE-2026-47167,CVE-2026-52858,CVE-2026-52859,CVE-2026-52860,CVE-2026-55693,CVE-2026-55892,CVE-2026-55895,CVE-2026-57452,CVE-2026-57455,CVE-2026-57456,CVE-2026-59856,CVE-2026-59857,CVE-2026-59858,CVE-2026-73071,CVE-2026-73072,CVE-2026-73073,CVE-2026-73074,CVE-2026-73076,CVE-2026-73077,CVE-2026-73078,"
+
+
+class GitServerVim(unittest.TestCase):
+    """server-git (Ubuntu 22.04.5 jammy, kernel 5.15.0-203-generic, x86_64): the vim packages were removed, `xxd` (a helper built
+    from the vim source, source package vim) stayed, and the shipped rule of vim still reported it: "xxd 2:8.2.3995-1ubuntu2.36: 169 CVEs
+    (not yet assessed by Ubuntu)", critical. The items are the rows of its software inventory (read-only API, /devices/23/inventory)."""
+
+    CONTEXT = ("jammy", "ubuntu")
+
+    @staticmethod
+    def row(name, source_package="vim"):
+        return {"Name": name, "Version": "2:8.2.3995-1ubuntu2.36", "Publisher": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>",
+                "Source": "dpkg", "SourcePackage": source_package, "Candidate": None, "Origin": "Ubuntu", "Channel": None,
+                "UpdateAvailable": False, "NoUpdateSource": False,
+                "FixedCves": FIXED_CVES}
+
+    @classmethod
+    def reported(cls, item):
+        """The CVEs the shipped rule of vim finds for one package of the device (the rule selects it, a CVE affects it)."""
+        import cves
+        rule = json.loads((Path(__file__).resolve().parent.parent / "rules" / "any" / "org.cve-vim-f85695c0.json").read_text())
+        return sorted(cves.affecting(rule["cves"], item, *cls.CONTEXT)) if feed.test(rule["select"], item) else []
+
+    def test_xxd_alone_is_not_vim(self):
+        self.assertEqual([], self.reported(self.row("xxd")), "no editor is installed, only its hexdump helper")
+
+    def test_the_editor_packages_are_still_found(self):
+        # What the device had before the removal: vim itself has no SourcePackage (it is its own source), the rest names vim.
+        for name, source_package in (("vim", None), ("vim-tiny", "vim"), ("vim-common", "vim"), ("vim-runtime", "vim")):
+            self.assertTrue(self.reported(self.row(name, source_package)), name)
+
+    def test_what_ubuntu_fixed_or_does_not_touch_in_jammy_is_not_reported_for_the_installed_vim(self):
+        # The words of the Ubuntu tracker for vim in jammy (ubuntu.com/security/cves/<CVE>.json, checked against server-git): the NVD says
+        # "before 8.2.4009" and the installed 8.2.3995 is below that, but 2:8.2.3995-1ubuntu2.9 carries the fix, and in CVE-2022-1160 the code is
+        # not present. Judged by the NVD range alone these were reported as "not yet assessed by Ubuntu" (148 of the 169 CVEs of the finding).
+        vim = lambda *ubuntu: {"vim:vim": [[None, ubuntu[0], None]]}
+        state = {"cves": {
+            "CVE-2022-0128": cve("high", vim("8.2.4009"), {"vim": {"jammy": ["released", "2:8.2.3995-1ubuntu2.9"]}}),
+            "CVE-2022-1160": cve("high", vim("8.2.4647"), {"vim": {"jammy": ["not-affected", ""]}}),
+            "CVE-2026-1": cve("high", vim("9.2.0100"), {"vim": {"jammy": ["released", "2:8.2.3995-1ubuntu2.40"]}}),
+        }}
+        rules, _, skipped = cve2feed.generate(state)
+        self.assertEqual([], skipped)
+        # One rule per group of CVEs with the same Ubuntu words: the CVEs of all of them are what the server judges for the package.
+        rule = {"cves": [c for r in rules.values() for c in r["cves"]]}
+        import cves
+        item = lambda version: {"Name": "vim-tiny", "Version": version, "Source": "dpkg", "SourcePackage": "vim", "Origin": "Ubuntu"}
+
+        # server-git: 2:8.2.3995-1ubuntu2.36 is at or after the first fix and the other CVE does not apply: only the newer fix is left.
+        found = cves.affecting(rule["cves"], item("2:8.2.3995-1ubuntu2.36"), "jammy", "ubuntu")
+        self.assertEqual(["CVE-2026-1"], sorted(found))
+        self.assertEqual("update_available", found["CVE-2026-1"]["status"])
+        # Below the first fix (an old jammy package) CVE-2022-0128 is a finding, the CVE that does not apply still is not.
+        found = cves.affecting(rule["cves"], item("2:8.2.3995-1ubuntu2.8"), "jammy", "ubuntu")
+        self.assertEqual(["CVE-2022-0128", "CVE-2026-1"], sorted(found))
+        # At the newest fix nothing is left.
+        self.assertEqual({}, cves.affecting(rule["cves"], item("2:8.2.3995-1ubuntu2.40"), "jammy", "ubuntu"))
 
 
 if __name__ == "__main__":

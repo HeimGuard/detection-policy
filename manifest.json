@@ -1,5 +1,5 @@
 {
-  "version": "2026.11.4",
+  "version": "2026.12.1",
   "files": {
     "parsers/linux/org.linux-passwd-password-changed.json": "517dbd5d01da1db5c0b598039ac66d4ab112a21846515e8a9dc6e6ae7ec800b5",
     "parsers/linux/org.linux-sshd-accepted.json": "cea4e1f7b7812f126a73e6cd51ef3a4fe7264363186bd6d8eb47ae41ece09755",
@@ -1264,7 +1264,7 @@
     "rules/any/org.cve-vert.x-2e0d5053.json": "97a7902e3069e6538d19fbed78edbb4b996be1144a3af9d41b731ae98bdc8e57",
     "rules/any/org.cve-video-station-6709fda0.json": "753100c83711b1c2206c447dc1ec1a7f2c14e14f9f47a5235d0d869804ba23dc",
     "rules/any/org.cve-vikunja-55579883.json": "628dfbc5f1b2dcbb480793d076a84492fbeaa8aa5683aa4f500e67d11cc0aada",
-    "rules/any/org.cve-vim-f85695c0.json": "57cf2974d627b7c549d392a7a1e497366ea67579374d95a4dfcab9b3dc67132b",
+    "rules/any/org.cve-vim-f85695c0.json": "04400e05190639ca39d499cc09b9981662702281e5db4ef06b867db74e309d28",
     "rules/any/org.cve-vinyl-cache-0488f682.json": "b93fe83b44cb633bbc28dd35ed32f03b541c4931eb17d2dce53b6a7b531d56fc",
     "rules/any/org.cve-virtual-lightweight-collector-9db3d012.json": "014bf89616d1be3401e25bf9931cf27434555f3433b5336c29a97a5e16f81cba",
     "rules/any/org.cve-virtual-traffic-manager-38838e64.json": "6ba34c46723d18648188a0be21924cb7fdf68c06ec35ee67166a51658eb2d84b",

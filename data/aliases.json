@@ -32,5 +32,9 @@
   "names": ["^vlc$"],
   "dpkg": ["^vlc(-bin|-plugin-base)?$"],
   "examples": [{"Name": "vlc", "Source": "dpkg"}, {"Name": "VLC media player", "Source": "registry"}]
+ },
+ "vim:vim": {
+  "exclude": ["^xxd$"],
+  "examples": [{"Name": "vim", "Source": "dpkg"}, {"Name": "vim-tiny", "Source": "dpkg", "SourcePackage": "vim"}]
  }
 }
