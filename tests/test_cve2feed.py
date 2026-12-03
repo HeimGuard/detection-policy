@@ -441,6 +441,33 @@ class GitServerVim(unittest.TestCase):
         for name, source_package in (("vim", None), ("vim-tiny", "vim"), ("vim-common", "vim"), ("vim-runtime", "vim")):
             self.assertTrue(self.reported(self.row(name, source_package)), name)
 
+    def test_what_ubuntu_fixed_or_does_not_touch_in_jammy_is_not_reported_for_the_installed_vim(self):
+        # The words of the Ubuntu tracker for vim in jammy (ubuntu.com/security/cves/<CVE>.json, checked against server-git): the NVD says
+        # "before 8.2.4009" and the installed 8.2.3995 is below that, but 2:8.2.3995-1ubuntu2.9 carries the fix, and in CVE-2022-1160 the code is
+        # not present. Judged by the NVD range alone these were reported as "not yet assessed by Ubuntu" (148 of the 169 CVEs of the finding).
+        vim = lambda *ubuntu: {"vim:vim": [[None, ubuntu[0], None]]}
+        state = {"cves": {
+            "CVE-2022-0128": cve("high", vim("8.2.4009"), {"vim": {"jammy": ["released", "2:8.2.3995-1ubuntu2.9"]}}),
+            "CVE-2022-1160": cve("high", vim("8.2.4647"), {"vim": {"jammy": ["not-affected", ""]}}),
+            "CVE-2026-1": cve("high", vim("9.2.0100"), {"vim": {"jammy": ["released", "2:8.2.3995-1ubuntu2.40"]}}),
+        }}
+        rules, _, skipped = cve2feed.generate(state)
+        self.assertEqual([], skipped)
+        # One rule per group of CVEs with the same Ubuntu words: the CVEs of all of them are what the server judges for the package.
+        rule = {"cves": [c for r in rules.values() for c in r["cves"]]}
+        import cves
+        item = lambda version: {"Name": "vim-tiny", "Version": version, "Source": "dpkg", "SourcePackage": "vim", "Origin": "Ubuntu"}
+
+        # server-git: 2:8.2.3995-1ubuntu2.36 is at or after the first fix and the other CVE does not apply: only the newer fix is left.
+        found = cves.affecting(rule["cves"], item("2:8.2.3995-1ubuntu2.36"), "jammy", "ubuntu")
+        self.assertEqual(["CVE-2026-1"], sorted(found))
+        self.assertEqual("update_available", found["CVE-2026-1"]["status"])
+        # Below the first fix (an old jammy package) CVE-2022-0128 is a finding, the CVE that does not apply still is not.
+        found = cves.affecting(rule["cves"], item("2:8.2.3995-1ubuntu2.8"), "jammy", "ubuntu")
+        self.assertEqual(["CVE-2022-0128", "CVE-2026-1"], sorted(found))
+        # At the newest fix nothing is left.
+        self.assertEqual({}, cves.affecting(rule["cves"], item("2:8.2.3995-1ubuntu2.40"), "jammy", "ubuntu"))
+
 
 if __name__ == "__main__":
     unittest.main()
