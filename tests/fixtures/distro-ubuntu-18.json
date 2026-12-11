@@ -6,7 +6,7 @@
  },
  "positive": [
   {
-   "Name": "openjdk-17",
+   "Name": "nltk",
    "Version": "0.0.1",
    "Source": "dpkg",
    "Origin": "Ubuntu"
@@ -20,17 +20,17 @@
    "Origin": "Ubuntu"
   },
   {
-   "Name": "openjdk-17",
+   "Name": "nltk",
    "Version": "0.0.1",
    "Source": "snap",
    "Origin": "Ubuntu"
   },
   {
-   "Name": "openjdk-17",
+   "Name": "nltk",
    "Version": "0.0.1",
    "Source": "dpkg",
    "Origin": "Ubuntu",
-   "FixedCves": ",CVE-2026-114938,"
+   "FixedCves": ",CVE-2025-14009,"
   }
  ]
 }
