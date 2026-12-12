@@ -32,5 +32,8 @@
     ]
   },
   "message": "{Name} {CommandLine}",
-  "remediation": "False positives: Administrators fetching certificates"
+  "remediation": "False positives: Administrators fetching certificates",
+  "attack": [
+    "T1105"
+  ]
 }

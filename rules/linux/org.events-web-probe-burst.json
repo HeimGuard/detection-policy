@@ -24,5 +24,6 @@
   "urls": [
     "https://attack.mitre.org/techniques/T1595/002/",
     "https://attack.mitre.org/techniques/T1190/"
-  ]
+  ],
+  "attack": ["T1595.002"]
 }

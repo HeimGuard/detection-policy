@@ -10,5 +10,6 @@
     {"field": "Count", "op": "gte", "value": 3}
   ]},
   "message": "{User} was locked out {Count} times",
-  "remediation": "Check the source of the failed sign-ins."
+  "remediation": "Check the source of the failed sign-ins.",
+  "attack": ["T1110"]
 }

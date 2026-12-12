@@ -1,0 +1,15 @@
+Third-party material in this repository
+
+MITRE ATT&CK(R)
+  data/attack.json lists the identifiers, names and tactics of the techniques of MITRE ATT&CK, and the rules name techniques by their
+  identifier ("attack": ["T1110"]).
+  (c) 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.
+  The MITRE Corporation grants a non-exclusive, royalty-free license to use ATT&CK for research, development, and commercial purposes,
+  provided that any copy keeps MITRE's copyright designation and this license.
+  https://attack.mitre.org/resources/terms-of-use/
+  MITRE does not claim ATT&CK enumerates all possibilities for the types of actions and behaviors documented as part of its adversary
+  model and framework of techniques.
+
+Sigma rules (when they are added)
+  A rule converted from a Sigma rule keeps the Sigma id in its description. Rules of the SigmaHQ repository are licensed under the
+  Detection Rule License (DRL) 1.1, https://github.com/SigmaHQ/Detection-Rule-License; their author is kept with the rule.

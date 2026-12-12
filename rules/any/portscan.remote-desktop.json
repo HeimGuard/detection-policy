@@ -14,5 +14,6 @@
     ]
   },
   "message": "Remote desktop ({Service}) exposed on port {Port}",
-  "remediation": "Limit it to a VPN or trusted addresses."
+  "remediation": "Limit it to a VPN or trusted addresses.",
+  "attack": ["T1021.001"]
 }
