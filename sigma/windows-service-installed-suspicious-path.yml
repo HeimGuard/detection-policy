@@ -4,6 +4,10 @@ status: test
 description: Detects a service installed (event 4697) whose binary runs from a temporary folder or through a script interpreter.
 author: HeimGuard
 date: 2026-10-06
+tags:
+  - attack.persistence
+  - attack.privilege-escalation
+  - attack.t1543.003
 logsource:
   product: windows
   service: security

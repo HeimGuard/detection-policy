@@ -4,6 +4,9 @@ status: test
 description: Detects certutil used to download a file from a URL.
 author: HeimGuard
 date: 2026-10-06
+tags:
+  - attack.command-and-control
+  - attack.t1105
 logsource:
   product: windows
   category: process_creation

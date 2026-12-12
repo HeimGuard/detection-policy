@@ -37,6 +37,10 @@ jobs:
             timeout: 120
             command: python scripts/cve2feed.py --days "$DAYS" --watch 5 --ubuntu-limit "$UBUNTU_LIMIT"
             paths: data/cves.json rules/any/org.cve-*.json tests/fixtures/cve-*.json
+          - generator: attack     # the ids of the MITRE ATT&CK techniques the rules may name (data only: ids, names, tactics)
+            timeout: 15
+            command: python scripts/attack2feed.py
+            paths: data/attack.json
           - generator: msrc       # the monthly security updates of Microsoft
             timeout: 30
             command: python scripts/msrc2feed.py --months "$MONTHS"

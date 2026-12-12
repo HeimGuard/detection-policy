@@ -165,6 +165,20 @@ def parse_condition(text, selections):
     return result
 
 
+def attack_ids(doc):
+    """The ATT&CK techniques in the tags of a Sigma rule (attack.t1059.001 -> T1059.001), the ones that are in data/attack.json."""
+    try:
+        known = set(json.load(open(ROOT / "data" / "attack.json", encoding="utf-8"))["techniques"])
+    except (OSError, ValueError, KeyError):
+        known = None
+    ids = []
+    for tag in doc.get("tags") or []:
+        m = re.match(r"^attack\.(t\d{4}(?:\.\d{3})?)$", str(tag).lower())
+        if m and m.group(1).upper() not in ids and (known is None or m.group(1).upper() in known):
+            ids.append(m.group(1).upper())
+    return ids[:10]
+
+
 def slugify(title):
     return re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:40].strip("-")
 
@@ -184,6 +198,8 @@ def convert(doc):
     note = f" Converted from Sigma rule {doc['id']}." if doc.get("id") else ""
     description = (doc.get("description", "") + note)[:1000]
 
+    attack = attack_ids(doc)
+
     def build_when(fmap):
         selections = {k: selection_cond(v, fmap) for k, v in det.items() if k != "condition"}
         return parse_condition(det["condition"], selections)
@@ -193,6 +209,7 @@ def convert(doc):
             "key": key, "name": doc["title"][:120], "description": description, "severity": severity,
             "platform": product, "source": "processes", "when": build_when(process_field),
             "message": "{Name} {CommandLine}", "remediation": remediation,
+            **({"attack": attack} if attack else {}),
         })]
     if product == "windows" and service in LOG_SOURCES and not category:
         event = "sg_" + slug.replace("-", "_")[:28].strip("_")
@@ -207,6 +224,7 @@ def convert(doc):
             "platform": "windows", "source": "events",
             "when": {"field": "Type", "op": "eq", "value": event},
             "message": "{Message} ({Count}x)", "remediation": remediation,
+            **({"attack": attack} if attack else {}),
         }
         return [("parsers", "windows", parser), ("rules", "windows", rule)]
     raise Unsupported(f"logsource {ls} is not supported (windows/linux process_creation, windows security/system/windefend)")

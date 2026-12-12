@@ -14,5 +14,6 @@
     ]
   },
   "message": "SMB/NetBIOS exposed on port {Port}",
-  "remediation": "Restrict SMB to the networks that need it."
+  "remediation": "Restrict SMB to the networks that need it.",
+  "attack": ["T1021.002"]
 }

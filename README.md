@@ -41,6 +41,13 @@ one event type, `logon` (user, and the address or workstation it came from). Rul
 with that option, an older one ignores it and alerts on every sign-in. Windows agents collect every
 4624 once this parser is in the feed (a busy log; agents send it in parts).
 
+## MITRE ATT&CK
+
+A rule can name the techniques it detects: `"attack": ["T1110", "T1110.003"]` (up to 10 ids). The server shows them as links to
+attack.mitre.org next to the rule and its findings. `data/attack.json` is the list of the ids of ATT&CK with their names and tactics
+(`scripts/attack2feed.py`, refreshed every night by the update-feed workflow); `feed.py check` refuses an id that is not in it. The tags of
+a Sigma rule (`attack.t1059.001`) become the `attack` of the converted rule. ATT&CK(R) is (c) The MITRE Corporation, see `NOTICE`.
+
 ## Sigma rules
 
 Put a Sigma rule in `sigma/` and convert it:

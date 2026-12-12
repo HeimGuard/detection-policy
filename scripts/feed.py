@@ -255,6 +255,20 @@ def test(c, item):
     return {"gt": n > val, "gte": n >= val, "lt": n < val, "lte": n <= val}[op]
 
 
+_ATTACK = None
+
+
+def attack_techniques():
+    """The ids of data/attack.json (empty without the file: only the form of an id is checked then)."""
+    global _ATTACK
+    if _ATTACK is None:
+        try:
+            _ATTACK = set(json.load(open(ROOT / "data" / "attack.json", encoding="utf-8"))["techniques"])
+        except (OSError, ValueError, KeyError):
+            _ATTACK = set()
+    return _ATTACK
+
+
 def rule_errors(r, parser):
     errs = []
     if not isinstance(r, dict):
@@ -293,6 +307,15 @@ def rule_errors(r, parser):
         if urls is not None and (not isinstance(urls, list) or len(urls) > 10 or not all(
                 isinstance(u, str) and len(u) <= 500 and re.match(r"^https?://[^/\s]+\S*$", u, re.I) for u in urls)):
             errs.append("urls: a list of up to 10 http(s) addresses")
+        # MITRE ATT&CK techniques of the rule (server: SecurityRules::attackList); ids that are in data/attack.json (scripts/attack2feed.py).
+        atk = r.get("attack")
+        if atk is not None:
+            known = attack_techniques()
+            if not isinstance(atk, list) or len(atk) > 10 or len(set(atk)) != len(atk) or not all(
+                    isinstance(a, str) and re.match(r"^T\d{4}(\.\d{3})?$", a) for a in atk):
+                errs.append("attack: a list of up to 10 different technique ids (T1110, T1110.003)")
+            elif known and [a for a in atk if a not in known]:
+                errs.append(f"attack: not in the ATT&CK list (data/attack.json): {[a for a in atk if a not in known]}")
         # Only combinations no device had in the last N days (server: SecurityEvent::RETENTION_DAYS).
         u = r.get("unseen_days")
         if u is not None and (r.get("source") != "events" or not isinstance(u, int) or isinstance(u, bool) or not 1 <= u <= 30):

@@ -10,5 +10,6 @@
     {"field": "Count", "op": "gte", "value": 3}
   ]},
   "message": "{Count} wrong sudo passwords of {User}",
-  "remediation": "Check with the user; repeated failures may mean a password guess by someone with a session on the device."
+  "remediation": "Check with the user; repeated failures may mean a password guess by someone with a session on the device.",
+  "attack": ["T1548.003"]
 }

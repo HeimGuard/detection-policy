@@ -11,5 +11,8 @@
     "value": "sg_service_installed_from_suspi"
   },
   "message": "{Message} ({Count}x)",
-  "remediation": "False positives: Software installers that unpack a service to a temp folder"
+  "remediation": "False positives: Software installers that unpack a service to a temp folder",
+  "attack": [
+    "T1543.003"
+  ]
 }
