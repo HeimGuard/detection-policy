@@ -113,7 +113,7 @@ jobs:
     needs: [generate, distro]
     if: ${{ !cancelled() }}   # also when a generator failed: what the others made is still a pull request
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: write
       pull-requests: write
@@ -162,12 +162,28 @@ jobs:
             tests/fixtures
             manifest.json
           delete-branch: true
-      # A pull request opened with GITHUB_TOKEN does not trigger `validate`: start it by hand. When it passes, auto-merge.yml merges the pull request.
-      - name: Run validate on the pull request
+      # A pull request opened with GITHUB_TOKEN does not trigger `validate`: start it by hand, wait for it and merge when it passes.
+      # (auto-merge.yml cannot do it: a workflow_run is not started by a run that GITHUB_TOKEN dispatched.)
+      - name: Run validate on the pull request and merge it when it passes
         if: ${{ steps.cpr.outputs.pull-request-number && steps.cpr.outputs.pull-request-operation != 'closed' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run validate.yml --ref automation/feed-update
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
+          SHA: ${{ steps.cpr.outputs.pull-request-head-sha }}
+        run: |
+          gh workflow run validate.yml --repo "$REPO" --ref automation/feed-update
+          run_id=""
+          for _ in $(seq 1 30); do
+            run_id=$(gh run list --repo "$REPO" --workflow validate.yml --event workflow_dispatch \
+              --branch automation/feed-update --commit "$SHA" --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            [ -n "$run_id" ] && break
+            sleep 5
+          done
+          if [ -z "$run_id" ]; then echo "validate did not start"; exit 1; fi
+          gh run watch "$run_id" --repo "$REPO" --exit-status
+          # --match-head-commit: refuses when a commit was pushed after the tests ran
+          gh pr merge "$NUMBER" --repo "$REPO" --squash --delete-branch --match-head-commit "$SHA"
       - name: Fail when a generator failed
         if: ${{ needs.generate.result != 'success' || needs.distro.result != 'success' }}
         run: |
