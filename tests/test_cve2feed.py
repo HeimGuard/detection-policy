@@ -32,6 +32,18 @@ class Aliases(unittest.TestCase):
         self.assertFalse(feed.test(when, {"Name": "node-js-yaml", "Version": "14.1.0", "Source": "dpkg"}))
         self.assertFalse(feed.test(when, {"Name": "nodejs", "Version": "14.21.3", "Source": "dpkg"}))
 
+    def test_an_exact_alias_is_not_found_by_the_cpe_name(self):
+        # "docker" of the NVD is the engine: Docker Desktop 4.102.0 was "from 1.11 up to 18.03.1" of the engine (8 CVEs, "update available").
+        self.assertTrue(cve2feed.alias_of("docker").get("exact"))
+        info = {"names": [], "fixes": [], "unaffected": []}
+        when = cve2feed.build_when("docker", [("1.11", None, "18.03.1")], info, ["CVE-2018-10892"], [])
+        self.assertFalse(feed.test(when, {"Name": "Docker Desktop", "Version": "4.102.0", "Source": "registry"}))
+        self.assertTrue(feed.test(when, {"Name": "docker-ce", "Version": "17.03.0", "Source": "dpkg"}))
+        self.assertTrue(feed.test(when, {"Name": "docker.io", "Version": "17.03.0", "Source": "dpkg"}))
+        # a product without `exact` keeps the name of its CPE
+        self.assertTrue(feed.test(cve2feed.build_when("node.js", [("14.0.0", "14.21.3", None)], info, ["CVE-2000-1"], []),
+                                  {"Name": "Node.js", "Version": "14.1.0", "Source": "registry"}))
+
     def test_the_aliases_are_valid(self):
         for key, entry in cve2feed.load_aliases().items():
             self.assertRegex(key, r"^[a-z0-9_.+~-]+:[a-z0-9_.+~-]+$")
