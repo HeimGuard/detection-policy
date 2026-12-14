@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.1",
+  "version": "2026.12.2",
   "files": {
     "parsers/linux/org.linux-passwd-password-changed.json": "517dbd5d01da1db5c0b598039ac66d4ab112a21846515e8a9dc6e6ae7ec800b5",
     "parsers/linux/org.linux-sshd-accepted.json": "cea4e1f7b7812f126a73e6cd51ef3a4fe7264363186bd6d8eb47ae41ece09755",
@@ -344,7 +344,7 @@
     "rules/any/org.cve-dns-server-d2f4713e.json": "4728a2f635c626c0d1c77d85d2660d3947fd4ca6f02a02fb31521fa4a83a4703",
     "rules/any/org.cve-dnsmasq-0019cc65.json": "3018b61da232fa4449bae1bd82c3cdcc3ee8e15ff261cd6dc7c9b4a13fbc60cc",
     "rules/any/org.cve-dnsserver-3242dea9.json": "43dd77885205faa9a7ea93dbeb6ef29279f47c34d4a2efcac4f8a7a7c8b20cac",
-    "rules/any/org.cve-docker-4434c544.json": "5513a1e2940f55de4c7d58eeb01d5fb8b3b8fb1d7dc7857627248d103d8ffb18",
+    "rules/any/org.cve-docker-4434c544.json": "b8118ae0d89717019a31c63dc0454574eab60b0113f8a0c6f4d03561a02d7fd2",
     "rules/any/org.cve-docker-py-5186f862.json": "b32644b77a82568d056528757f6823e47ffc4daa193e7debcea4c0d51844dea8",
     "rules/any/org.cve-dockyard-e1c82e2c.json": "3cd5a57305d5df13b81d32cebdc16fea4a6f73ff795b03989dac66e0f15e77b1",
     "rules/any/org.cve-docmost-9fed28ce.json": "d63d41787d8c61b14c186f810859e1455bd645ba18565dc9662b0922f0aebc49",

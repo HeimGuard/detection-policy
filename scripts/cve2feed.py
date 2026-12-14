@@ -266,7 +266,7 @@ def load_overrides():
 
 
 def load_aliases():
-    """data/aliases.json: {"nodejs:node.js": {"names": [regex], "dpkg": [regex], "exclude": [regex], "examples": [{Name, Source}]}}, without its "_" comment."""
+    """data/aliases.json: {"nodejs:node.js": {"names": [regex], "exact": true, "dpkg": [regex], "exclude": [regex], "examples": [{Name, Source}]}}, without its "_" comment."""
     data = json.loads(ALIASES.read_text()) if ALIASES.exists() else {}
     return {k: v for k, v in data.items() if not k.startswith("_") and isinstance(v, dict)}
 
@@ -490,6 +490,8 @@ def alias_of(product):
         if key.split(":", 1)[1] == product:
             for field in ("names", "dpkg", "exclude", "examples"):
                 entry.setdefault(field, []).extend(value.get(field, []))
+            if value.get("exact"):
+                entry["exact"] = True
     return entry
 
 
@@ -499,7 +501,10 @@ def build_when(product, ranges, info, cids, fixes, select=False):
     ranged = [range_cond(r) for r in ranges]
     sources = [source for source, _ in info["names"]]
     alias = alias_of(product)
-    loose = alternatives([name_pattern(product)] + [p for _, p in info["names"]] + alias.get("names", []))
+    # An alias that is `exact` says the CPE name is not the program ("docker" is the engine, and "Docker Desktop" has its own versions and
+    # its own CVEs: judged by the ranges of the engine its 4.x was in "1.11 - 18.03.1"): only the names it lists are the product.
+    own = [] if alias.get("exact") else [name_pattern(product)]
+    loose = alternatives(own + [p for _, p in info["names"]] + alias.get("names", []))
     dpkg_names = alternatives([p for _, p in info["names"]] + alias.get("dpkg", [])) if info["names"] else alternatives([dpkg_name_pattern(product)] + alias.get("dpkg", []))
     conds = [
         # What a package is the product by its source package when it says (libssl3t64 is openssl, gir1.2-glib-2.0 is
