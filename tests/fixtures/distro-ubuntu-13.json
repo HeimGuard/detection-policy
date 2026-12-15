@@ -30,7 +30,7 @@
    "Version": "0.0.1",
    "Source": "dpkg",
    "Origin": "Ubuntu",
-   "FixedCves": ",CVE-2026-119618,"
+   "FixedCves": ",CVE-2026-119618,CVE-2026-137827,"
   }
  ]
 }
