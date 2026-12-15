@@ -328,6 +328,13 @@ def related(product, source):
     return any(len(name) >= 3 and (name == prod or "lib" + name == prod or name == "lib" + prod) for name in names)
 
 
+# What may follow the name of a source package in the name of one of its binary packages: a number (libexpat1, libsoup-3.0-0,
+# php8.5), t64 and the usual words (-dev, -common, -data, -doc, -man ...). NOT any word: `file` is no source of libfile-fcntllock-perl
+# (a Perl module of its own) and `git` is none of git-butler (another program), which is what "anything after the dash" found.
+SOURCE_SUFFIXES = (r"[0-9][a-z0-9.+_~]*|t64|cli|common|bin|core|server|client|dev|data|doc|docs|man|tiny|runtime|minimal|utils|tools|base|"
+                   r"libs?|dbg|headers|extra|modules|image|plugins?|gui|nox|x11|embed|fpm|cgi|apache2|openssl|gnutls|nss|mysql|pgsql|sqlite|gtk3?|qt[56]")
+
+
 def source_regex(source):
     """The binary packages of a source package by their names: php8.5 -> php8.5, php8.5-cli, libphp8.5-embed; glib2.0 ->
     libglib2.0-0t64; libsoup3 -> libsoup-3.0-0; expat -> libexpat1, libexpat1-dev. Only a guess (gir1.2-glib-2.0 is
@@ -340,7 +347,7 @@ def source_regex(source):
             core += token
         else:
             core += "[-_.]?"
-    return r"^(?:lib)?" + core + r"[0-9.]*(?:[-_.+][a-z0-9.+_~-]*)?$"
+    return r"^(?:lib)?" + core + r"[0-9.]*(?:t64)?(?:[-_.+](?:" + SOURCE_SUFFIXES + r"))*$"
 
 
 def ubuntu_lookup(cid, found):

@@ -94,6 +94,20 @@ class Names(unittest.TestCase):
             for name in no:
                 self.assertFalse(self.matches(source, name), f"{source}: {name}")
 
+    def test_another_program_with_the_name_as_prefix_is_not_the_source_package(self):
+        # Without a SourcePackage the rule finds a package by its name: `file` is not libfile-fcntllock-perl (a Perl module),
+        # `git` is not git-butler or git-lfs (other programs), `vim` is not vim-airline-themes-like names of other projects.
+        for source, no in (("file", ["libfile-fcntllock-perl", "libfile-basedir-perl", "libfile-mimeinfo-perl", "file-roller", "node-write-file-atomic"]),
+                           ("git", ["git-butler", "git-lfs", "git-annex"]),
+                           ("curl", ["curl-config-foo", "libcurl-gnutls-perl"])):
+            for name in no:
+                self.assertFalse(self.matches(source, name), f"{source}: {name}")
+        for source, yes in (("file", ["file", "libfile1"]),
+                            ("git", ["git", "git-man", "git-doc", "git-core"]),
+                            ("curl", ["curl", "libcurl4", "libcurl4-openssl-dev", "libcurl4t64"])):
+            for name in yes:
+                self.assertTrue(self.matches(source, name), f"{source}: {name}")
+
     def test_which_source_packages_are_the_product(self):
         for product, source in (("php", "php8.5"), ("glib", "glib2.0"), ("libexpat", "expat"), ("libsoup", "libsoup3"), ("rsyslog", "rsyslog"), ("grub2", "grub2")):
             self.assertTrue(cve2feed.related(product, source), f"{product} / {source}")
@@ -442,7 +456,9 @@ class GitServerVim(unittest.TestCase):
     def reported(cls, item):
         """The CVEs the shipped rule of vim finds for one package of the device (the rule selects it, a CVE affects it)."""
         import cves
-        rule = json.loads((Path(__file__).resolve().parent.parent / "rules" / "any" / "org.cve-vim-f85695c0.json").read_text())
+        # The key ends with a hash of the condition: find the rule by the product.
+        rules = [json.loads(p.read_text()) for p in (Path(__file__).resolve().parent.parent / "rules" / "any").glob("org.cve-vim-*.json")]
+        rule = max(rules, key=lambda r: len(r["cves"]))
         return sorted(cves.affecting(rule["cves"], item, *cls.CONTEXT)) if feed.test(rule["select"], item) else []
 
     def test_xxd_alone_is_not_vim(self):
