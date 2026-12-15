@@ -1,12 +1,12 @@
 {
  "key": "org.distro-ubuntu-28",
  "context": {
-  "release": "questing",
+  "release": "jammy",
   "os": "ubuntu"
  },
  "positive": [
   {
-   "Name": "redict",
+   "Name": "glibc",
    "Version": "0.0.1",
    "Source": "dpkg",
    "Origin": "Ubuntu"
@@ -20,17 +20,17 @@
    "Origin": "Ubuntu"
   },
   {
-   "Name": "redict",
+   "Name": "glibc",
    "Version": "0.0.1",
    "Source": "snap",
    "Origin": "Ubuntu"
   },
   {
-   "Name": "redict",
+   "Name": "glibc",
    "Version": "0.0.1",
    "Source": "dpkg",
    "Origin": "Ubuntu",
-   "FixedCves": ",CVE-2025-49844,"
+   "FixedCves": ",CVE-2026-136270,"
   }
  ]
 }

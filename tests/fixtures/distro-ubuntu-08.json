@@ -1,12 +1,12 @@
 {
  "key": "org.distro-ubuntu-08",
  "context": {
-  "release": "noble",
+  "release": "focal",
   "os": "ubuntu"
  },
  "positive": [
   {
-   "Name": "lua5.1",
+   "Name": "needrestart",
    "Version": "0.0.1",
    "Source": "dpkg",
    "Origin": "Ubuntu"
@@ -20,17 +20,17 @@
    "Origin": "Ubuntu"
   },
   {
-   "Name": "lua5.1",
+   "Name": "needrestart",
    "Version": "0.0.1",
    "Source": "snap",
    "Origin": "Ubuntu"
   },
   {
-   "Name": "lua5.1",
+   "Name": "needrestart",
    "Version": "0.0.1",
    "Source": "dpkg",
    "Origin": "Ubuntu",
-   "FixedCves": ",CVE-2025-49844,"
+   "FixedCves": ",CVE-2026-124757,"
   }
  ]
 }

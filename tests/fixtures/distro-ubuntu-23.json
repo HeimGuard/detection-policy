@@ -6,7 +6,7 @@
  },
  "positive": [
   {
-   "Name": "valkey",
+   "Name": "incus",
    "Version": "0.0.1",
    "Source": "dpkg",
    "Origin": "Ubuntu"
@@ -20,17 +20,17 @@
    "Origin": "Ubuntu"
   },
   {
-   "Name": "valkey",
+   "Name": "incus",
    "Version": "0.0.1",
    "Source": "snap",
    "Origin": "Ubuntu"
   },
   {
-   "Name": "valkey",
+   "Name": "incus",
    "Version": "0.0.1",
    "Source": "dpkg",
    "Origin": "Ubuntu",
-   "FixedCves": ",CVE-2025-49844,"
+   "FixedCves": ",CVE-2026-130778,"
   }
  ]
 }
