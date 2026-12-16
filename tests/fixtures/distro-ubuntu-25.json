@@ -6,7 +6,7 @@
  },
  "positive": [
   {
-   "Name": "brotli",
+   "Name": "ubuntu-advantage-tools",
    "Version": "0.0.1",
    "Source": "dpkg",
    "Origin": "Ubuntu"
@@ -20,17 +20,17 @@
    "Origin": "Ubuntu"
   },
   {
-   "Name": "brotli",
+   "Name": "ubuntu-advantage-tools",
    "Version": "0.0.1",
    "Source": "snap",
    "Origin": "Ubuntu"
   },
   {
-   "Name": "brotli",
+   "Name": "ubuntu-advantage-tools",
    "Version": "0.0.1",
    "Source": "dpkg",
    "Origin": "Ubuntu",
-   "FixedCves": ",CVE-2026-111497,"
+   "FixedCves": ",CVE-2026-11386,"
   }
  ]
 }
