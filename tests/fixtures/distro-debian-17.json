@@ -1,7 +1,7 @@
 {
  "key": "org.distro-debian-17",
  "context": {
-  "release": "bookworm",
+  "release": "forky",
   "os": "debian"
  },
  "positive": [
@@ -30,7 +30,7 @@
    "Version": "0.0.1",
    "Source": "dpkg",
    "Origin": "Debian",
-   "FixedCves": ",CVE-2021-29428,CVE-2021-29429,CVE-2021-32751,CVE-2023-35946,CVE-2023-35947,CVE-2023-42445,CVE-2023-44387,"
+   "FixedCves": ",CVE-2021-29427,CVE-2021-29428,CVE-2021-29429,CVE-2021-32751,CVE-2023-35946,CVE-2023-35947,CVE-2023-42445,CVE-2023-44387,"
   }
  ]
 }
