@@ -10,6 +10,11 @@
   "dpkg": ["^apache2(-bin|-utils|-data)?$", "^httpd$"],
   "examples": [{"Name": "apache2", "Source": "dpkg"}, {"Name": "Apache HTTP Server", "Source": "registry"}]
  },
+ "mysql:mysql": {
+  "dpkg": ["^mysql-(server|client)(-core)?(-[0-9.]+)?$"],
+  "exclude": ["^mysql-common$"],
+  "examples": [{"Name": "mysql-server", "Source": "dpkg"}, {"Name": "MySQL Server 8.0", "Source": "registry"}]
+ },
  "pypa:pip": {
   "names": ["^python3-pip$"],
   "dpkg": ["^python3-pip$", "^python-pip$"],
