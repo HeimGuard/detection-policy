@@ -111,7 +111,7 @@ def _dpkg(cve, item, rel, os_id):
 def _other(cve, item):
     version = str(item.get("Version") or "").strip()
     ranges = cve.get("ranges") or []
-    if not version or feed.version_tuple(version) is None or not _in_ranges(ranges, version, _loose):
+    if not re.match(r"(?:(?:v|n|ver\.?|version|release)[ _-]?)?\d", version, re.I) or feed.version_tuple(version) is None or not _in_ranges(ranges, version, _loose):
         return None
     fixed = _fixed_in(ranges, version, _loose)
     if str(item.get("Source") or "").lower() == "snap" and str(item.get("Channel") or "").strip():
@@ -119,6 +119,8 @@ def _other(cve, item):
         if candidate and not _in_ranges(ranges, candidate, _loose):
             return {"status": "update_available", "fixed": fixed}
         return {"status": "no_fix", "fixed": fixed}
+    if str(item.get("Source") or "").lower() == "docker":
+        return {"status": "no_source" if fixed else "no_fix", "fixed": fixed}
     return {"status": "update_available", "fixed": fixed}
 
 
@@ -134,6 +136,8 @@ def affecting(cves, item, rel=None, os_id=None, arch=None):
             continue
         if arch and cve.get("arch") and normal_arch(arch) not in [normal_arch(a) for a in cve["arch"]]:
             continue  # a CVE of the cores of another CPU family
+        if dpkg and re.match(r"(?:\d+:)?1snap\d+-", str(item.get("Version") or "").strip()):
+            continue  # a package that only installs the snap holds no program
         result = _dpkg(cve, item, rel, os_id) if dpkg else _other(cve, item)
         if result is not None:
             found[cve["id"]] = {"id": cve["id"], "severity": cve.get("severity", "medium"), **result}

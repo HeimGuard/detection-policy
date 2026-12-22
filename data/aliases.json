@@ -42,5 +42,14 @@
  "vim:vim": {
   "exclude": ["^xxd$"],
   "examples": [{"Name": "vim", "Source": "dpkg"}, {"Name": "vim-tiny", "Source": "dpkg", "SourcePackage": "vim"}]
+ },
+ "git-scm:git": {
+  "exclude": ["^libgit2($|-)"],
+  "examples": [{"Name": "git", "Source": "dpkg"}, {"Name": "git-man", "Source": "dpkg", "SourcePackage": "git"}]
+ },
+ "onlyoffice:onlyoffice": {
+  "exact": true,
+  "names": ["^onlyoffice$", "^onlyoffice[ -]?(workspace|community[ -]?server|document[ -]?server)", "^communityserver$"],
+  "examples": [{"Name": "ONLYOFFICE Workspace", "Source": "registry"}]
  }
 }
