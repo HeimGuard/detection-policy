@@ -457,9 +457,13 @@ class GitServerVim(unittest.TestCase):
         """The CVEs the shipped rule of vim finds for one package of the device (the rule selects it, a CVE affects it)."""
         import cves
         # The key ends with a hash of the condition: find the rule by the product.
+        # The CVEs are grouped by their version ranges, so a growing feed has more rules of vim, not one bigger: all of them count.
         rules = [json.loads(p.read_text()) for p in (Path(__file__).resolve().parent.parent / "rules" / "any").glob("org.cve-vim-*.json")]
-        rule = max(rules, key=lambda r: len(r["cves"]))
-        return sorted(cves.affecting(rule["cves"], item, *cls.CONTEXT)) if feed.test(rule["select"], item) else []
+        found = set()
+        for rule in rules:
+            if feed.test(rule["select"], item):
+                found.update(cves.affecting(rule["cves"], item, *cls.CONTEXT))
+        return sorted(found)
 
     def test_xxd_alone_is_not_vim(self):
         self.assertEqual([], self.reported(self.row("xxd")), "no editor is installed, only its hexdump helper")
