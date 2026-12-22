@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.3",
+  "version": "2026.12.4",
   "files": {
     "parsers/linux/org.linux-passwd-password-changed.json": "517dbd5d01da1db5c0b598039ac66d4ab112a21846515e8a9dc6e6ae7ec800b5",
     "parsers/linux/org.linux-sshd-accepted.json": "cea4e1f7b7812f126a73e6cd51ef3a4fe7264363186bd6d8eb47ae41ece09755",
@@ -572,9 +572,9 @@
     "rules/any/org.cve-gimp-cab0ee9e.json": "d011781211caa8796a7a122acc6390df6a527a8a8ec0f3ad7ca7e008ebe791e1",
     "rules/any/org.cve-gin-vue-admin-c75f08ff.json": "c784e67e51ecba7ae9fecea4efd499fd044ac256200817b77f68c90728c88b27",
     "rules/any/org.cve-giskard-47587ff2.json": "fb3269e33cb00cc5dc41cc4f035661feb3f0aaa61fb3061fe8dbe54327970b3b",
-    "rules/any/org.cve-git-4ea88e06.json": "7a9d43fee40853c3f52c8d06f6d2360a88b27a89158b34e03f898a59fca2517d",
-    "rules/any/org.cve-git-72d65268.json": "8e03c8f500a5a34e8c34728fc294d97d693b15e4f3c8ba709773ff7c1aa5152f",
-    "rules/any/org.cve-git-a5008140.json": "217ceebe0b4a9ad2716cc94ea4fe22b74fbf48027c5ff54ebf1f15243d835609",
+    "rules/any/org.cve-git-4ea88e06.json": "eebd5ca2d8e110fde484c8ed18cf24552dbde5c1df76b5ebc38d7d7890fa918c",
+    "rules/any/org.cve-git-72d65268.json": "2b5d9527a0f6c3830544ada2248f0e8fbce41b4e8a9b44b97a08b7abebade642",
+    "rules/any/org.cve-git-a5008140.json": "304d137fcfd6c0e5012e94f7933ee645d7b8d032da3f0bc3830e3c87fa4523e3",
     "rules/any/org.cve-gitlab-537af886.json": "82ef7d497d762829b031610e9ffe584df69413f7642426f4787b16133f4380ff",
     "rules/any/org.cve-gitlab-95520828.json": "b1f033fb684926aded6d35175e49de6139ab44186eee99c840b897ddbb1555bd",
     "rules/any/org.cve-gitlab-ce9d59bb.json": "7f7afd773f90d2e6b609e40f08768aa6b20ddf10ff40f24690c39c9d3c476d45",
@@ -1233,7 +1233,7 @@
     "rules/any/org.cve-oneblog-9ee07635.json": "22706b6ea7e1db172a6dd548bc60b69a2e89d126aa35450024aba24a636e4409",
     "rules/any/org.cve-oniguruma-976bf302.json": "ce769d04364779ecffe92bf13fa9ceef3e7b8ef98e16e981bebee3e96a145e50",
     "rules/any/org.cve-onion-a2bb8d27.json": "4248c9e1a723d1595990d65d8886619339e22af4c9c32716f6cf5a442e3291bb",
-    "rules/any/org.cve-onlyoffice-83e3c4d6.json": "1947523b272d23f0130c5db081a657d48fca88825ac70c2997798783c3404d7b",
+    "rules/any/org.cve-onlyoffice-83e3c4d6.json": "668861772973aa1a95f51eb31452e772cfdbc4b599352a89c658b307fa6efc3a",
     "rules/any/org.cve-onnx-3ffef425.json": "43639569106f1d225855926ddd1424206cdb604344ee75ed614fd5f2d6ab88a5",
     "rules/any/org.cve-onyx-81b6ed0f.json": "d9fad5dfbe1b608d2cbe0a32b0b5fff1f749bfefa4e3096975c8b06e06ccb108",
     "rules/any/org.cve-open-banking-am-19d9f859.json": "08a5071fccea04b00e10d57857640d91f25e02eeb0043868f886432aa57db1d7",
