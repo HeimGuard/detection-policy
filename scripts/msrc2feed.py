@@ -83,7 +83,7 @@ def extract(doc):
     """{"families": {family: {fixed build: "2026-1:h,2026-2:cx"}}, "names": {family: [...]}} of one CVRF document: the CVEs
     (without "CVE-") each family fixes by build, with the severity (c, h, m, l) and x when exploited."""
     products = {p["ProductID"]: p for p in doc["ProductTree"]["FullProductName"]}
-    found, names = {}, {}
+    found, names, evidence = {}, {}, []
     for v in doc["Vulnerability"]:
         cve = v["CVE"].removeprefix("CVE-")
         severity, exploited = {}, {}
@@ -104,6 +104,12 @@ def extract(doc):
                 family = family_of(product["CPE"], fixed) if product and product.get("CPE") else None
                 if not family:
                     continue
+                if family.startswith("windows:"):
+                    kb = re.fullmatch(r"(?:KB)?([0-9]{5,9})", str((r.get("Description") or {}).get("Value", "")).strip(), re.I)
+                    evidence.append({"ProductId": str(pid), "Product": product["Value"], "Build": fixed,
+                                     "KB": "KB" + kb[1] if kb else None, "Cve": "CVE-" + cve,
+                                     "Exploited": exploited.get(pid, False), "Severity": severity.get(pid),
+                                     "Url": r.get("URL")})
                 entry = per_family.setdefault(family, {"fixed": fixed, "severity": None, "exploited": False})
                 if newer(fixed, entry["fixed"]):
                     entry["fixed"] = fixed
@@ -115,7 +121,7 @@ def extract(doc):
         for family, entry in per_family.items():
             letter = {"critical": "c", "high": "h", "medium": "m", "low": "l"}[entry["severity"] or "high"]
             found.setdefault(family, {}).setdefault(entry["fixed"], {})[cve] = letter + ("x" if entry["exploited"] else "")
-    return {"families": {family: {fixed: ",".join(f"{cve}:{code}" for cve, code in sorted(cves.items())) for fixed, cves in sorted(builds.items())}
+    return {"evidence": evidence, "families": {family: {fixed: ",".join(f"{cve}:{code}" for cve, code in sorted(cves.items())) for fixed, cves in sorted(builds.items())}
                          for family, builds in sorted(found.items())},
             "names": {family: sorted({n.lower(): n for n in sorted(values, reverse=True)}.values())[:3] for family, values in sorted(names.items())}}
 
@@ -136,7 +142,7 @@ def refresh(state, months):
             del state["docs"][update_id]
             changed = True
     for update_id, (released, initial) in wanted.items():
-        if state["docs"].get(update_id, {}).get("released") == released:
+        if "evidence" in state["docs"].get(update_id, {}) and state["docs"][update_id].get("released") == released:
             continue
         print(f"{update_id}: downloading ({released})", file=sys.stderr)
         state["docs"][update_id] = {"released": released, "initial": initial, **extract(cve2feed.request(f"{API}/cvrf/{update_id}", HEADERS))}
@@ -303,7 +309,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--months", type=int, default=2, help="the latest N monthly updates")
     ap.add_argument("--offline", action="store_true", help="only regenerate from data/msrc.json")
+    ap.add_argument("--evidence", type=Path, help="export product-specific Windows fixes for WizGuard")
+    ap.add_argument("--export-only", action="store_true", help="leave state, fixtures and policy files unchanged")
     args = ap.parse_args()
+    if args.export_only and not args.evidence:
+        ap.error("--export-only requires --evidence")
 
     state = load_state()
     if not args.offline:
@@ -311,7 +321,18 @@ def main():
             refresh(state, args.months)
         except cve2feed.NvdError as e:
             sys.exit(f"{e}")
-        save_state(state)
+        if not args.export_only:
+            save_state(state)
+    if args.evidence:
+        rows = [dict(row, Document=key, Released=doc["released"])
+                for key, doc in sorted(state["docs"].items()) for row in doc.get("evidence", [])]
+        if not rows:
+            sys.exit("No product evidence. Refresh MSRC online before exporting.")
+        temporary = args.evidence.with_name(args.evidence.name + ".tmp")
+        temporary.write_text(json.dumps(rows, sort_keys=True), encoding="utf-8")
+        temporary.replace(args.evidence)
+        if args.export_only:
+            return
     rules, fixtures, skipped = generate(state)
     for reason in skipped:
         print(f"skipped {reason}", file=sys.stderr)
