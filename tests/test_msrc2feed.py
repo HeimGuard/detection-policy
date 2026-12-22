@@ -1,5 +1,8 @@
 """Unit tests of the MSRC rule generator: python -m unittest discover -s tests -p 'test_*.py'"""
 import sys
+import tempfile
+import json
+from unittest.mock import patch
 import unittest
 from pathlib import Path
 
@@ -61,6 +64,27 @@ def os_item(version, id="windows"):
 
 
 class Extract(unittest.TestCase):
+    def test_export_only_preserves_state_and_rules(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "msrc.json"
+            with patch.object(sys, "argv", ["msrc2feed", "--export-only", "--evidence", str(out)]), \
+                 patch.object(msrc2feed, "load_state", return_value={"docs": {}}), \
+                 patch.object(msrc2feed, "latest_updates", return_value=[("release", "2026-01-01", "2026-01-01")]), \
+                 patch.object(msrc2feed.cve2feed, "request", return_value=DOC), \
+                 patch.object(msrc2feed, "save_state") as save, patch.object(msrc2feed, "write") as write:
+                msrc2feed.main()
+            save.assert_not_called()
+            write.assert_not_called()
+            self.assertTrue(any(row["ProductId"] == "8" and row["Document"] == "release" for row in json.loads(out.read_text())))
+
+    def test_evidence_keeps_product_and_kb(self):
+        v = vulnerability("CVE-2025-1234", "Critical", [("8", "10.0.20348.5761")], exploited=True)
+        v["Remediations"][0]["Description"] = {"Value": "5068781"}
+        row, = msrc2feed.extract(document(v))["evidence"]
+        self.assertEqual(("8", "KB5068781", "CVE-2025-1234", True),
+                         (row["ProductId"], row["KB"], row["Cve"], row["Exploited"]))
+
+
     def test_only_what_can_be_told_is_taken(self):
         doc = msrc2feed.extract(DOC)
         self.assertEqual({"windows:10.0.19045", "windows:10.0.20348", "windows:10.0.26300", "edge", "vscode"}, set(doc["families"]))
