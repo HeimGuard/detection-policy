@@ -431,7 +431,7 @@
     "rules/any/org.cve-ecommerce-codeigniter-bootstrap-509fe481.json": "b5bd134d52bfeae677134c58fb176fefe5ac6592d5620c9b43e369abf9daa01a",
     "rules/any/org.cve-ecs-connection-manager-1c493ca6.json": "c0b58f3e7ee61736efc3af9cf29096914fcc113dbf193cbf398401166006c8d6",
     "rules/any/org.cve-ecs-connection-manager-c263e429.json": "ec59d2826349b8f6f2a4a099e73d09181a8bba717194e341ec5a19d66c8b896b",
-    "rules/any/org.cve-edge-chromium-e8622b70.json": "0ea14615b16a1e4323a071c3d4b7c27584e4716bda9af2f06f903d0ee976556d",
+    "rules/any/org.cve-edge-chromium-e8622b70.json": "4cfc66b7a5a0add22292c5b85834048ba84d7fae108012ef04b7af0b98cd49e0",
     "rules/any/org.cve-edge-opc-ua-server-configurator-eccf8e10.json": "a72350a322f086985d5a0e5da5efc9630fb41175693983f91943e53cbf03e8df",
     "rules/any/org.cve-edgeconnect-enterprise-8d6f05df.json": "6fd2873b73ac38a896e480660fa88be202b2370ded600be1e43cfb202a857ad5",
     "rules/any/org.cve-edk2-6021ff8d.json": "fa65044f8623d17127ec6004be6f2cb700776c6f9689c889d42a26e81d2ac8cf",

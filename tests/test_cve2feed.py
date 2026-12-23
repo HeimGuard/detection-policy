@@ -458,6 +458,14 @@ class MetaPackages(unittest.TestCase):
         for name in ("python3.9", "python3.12-minimal"):
             self.assertTrue(self.reported(rule, name), name)
 
+    def test_edge_is_found_by_the_name_a_device_gives_it(self):
+        # The CPE is "edge_chromium", which no device says: the rule matched nothing. The appx stub keeps an old version of its own.
+        rule = self.rule_of("microsoft:edge_chromium")
+        for name, source in (("Microsoft Edge", "registry"), ("microsoft-edge-stable", "dpkg")):
+            self.assertTrue(self.reported(rule, name, Source=source), name)
+        for name in ("Microsoft.MicrosoftEdge.Stable", "Microsoft.Edge.GameAssist", "Microsoft Edge WebView2 Runtime"):
+            self.assertFalse(self.reported(rule, name, Source="appx"), name)
+
     def test_mesa_utils_is_no_mesa(self):
         rule = self.rule_of("mesa3d:mesa")
         for name in ("mesa-utils", "mesa-utils-bin"):
