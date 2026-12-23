@@ -302,6 +302,8 @@ def rule_errors(r, parser):
                 rx(r["pattern"])
             except re.error as e:
                 errs.append(f"bad pattern ({e})")
+            if len(r["pattern"]) > SERVER_MAX_PATTERN:
+                errs.append(f"pattern of {len(r['pattern'])} characters, the server takes at most {SERVER_MAX_PATTERN}")
         ev = r.get("event")
         if not isinstance(ev, dict) or not re.match(r"^[a-z][a-z0-9_]{1,31}$", str(ev.get("type", ""))):
             errs.append("bad event.type")
@@ -544,6 +546,8 @@ def manifest_files():
 SERVER_MAX_FILES = 8192
 SERVER_MAX_FILE_BYTES = 4 * 1024 * 1024
 SERVER_MAX_TOTAL_BYTES = 64 * 1024 * 1024
+# SecurityParsers::MAX_PATTERN of the server: a parser with a longer pattern is dropped by it (and only listed as skipped).
+SERVER_MAX_PATTERN = 4000
 
 
 def limit_errors(files):
