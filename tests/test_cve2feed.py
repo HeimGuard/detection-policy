@@ -438,6 +438,41 @@ class Watchlist(unittest.TestCase):
 FIXED_CVES = ",CVE-2026-28417,CVE-2026-33412,CVE-2026-34982,CVE-2026-35177,CVE-2026-39881,CVE-2026-41411,CVE-2026-42307,CVE-2026-43961,CVE-2026-44656,CVE-2026-45130,CVE-2026-46483,CVE-2026-47162,CVE-2026-47167,CVE-2026-52858,CVE-2026-52859,CVE-2026-52860,CVE-2026-55693,CVE-2026-55892,CVE-2026-55895,CVE-2026-57452,CVE-2026-57455,CVE-2026-57456,CVE-2026-59856,CVE-2026-59857,CVE-2026-59858,CVE-2026-73071,CVE-2026-73072,CVE-2026-73073,CVE-2026-73074,CVE-2026-73076,CVE-2026-73077,CVE-2026-73078,"
 
 
+class MetaPackages(unittest.TestCase):
+    """Packages that carry the name of a product and not its version: `python3` of python3-defaults (osmc, Debian 11:
+    3.9.2-3, the interpreter is python3.9 3.9.2-1+deb11u7) and `mesa-utils` of mesa-demos (9.0.0 is not a Mesa release)."""
+
+    def rule_of(self, product):
+        rules, _, skipped = cve2feed.generate({"cves": {"CVE-2026-1": cve("high", {product: [[None, "99.0", None]]})}})
+        self.assertEqual([], skipped)
+        return next(iter(rules.values()))
+
+    def reported(self, rule, name, **fields):
+        return feed.test(rule["select"], {"Name": name, "Version": "3.9.2-3", "Source": "dpkg", **fields})
+
+    def test_the_metapackages_of_python_are_no_cpython(self):
+        rule = self.rule_of("python:python")
+        for name in ("python3", "python3-minimal", "python"):
+            self.assertFalse(self.reported(rule, name), name)
+            self.assertFalse(self.reported(rule, name, SourcePackage="python3-defaults"), name)
+        for name in ("python3.9", "python3.12-minimal"):
+            self.assertTrue(self.reported(rule, name), name)
+
+    def test_edge_is_found_by_the_name_a_device_gives_it(self):
+        # The CPE is "edge_chromium", which no device says: the rule matched nothing. The appx stub keeps an old version of its own.
+        rule = self.rule_of("microsoft:edge_chromium")
+        for name, source in (("Microsoft Edge", "registry"), ("microsoft-edge-stable", "dpkg")):
+            self.assertTrue(self.reported(rule, name, Source=source), name)
+        for name in ("Microsoft.MicrosoftEdge.Stable", "Microsoft.Edge.GameAssist", "Microsoft Edge WebView2 Runtime"):
+            self.assertFalse(self.reported(rule, name, Source="appx"), name)
+
+    def test_mesa_utils_is_no_mesa(self):
+        rule = self.rule_of("mesa3d:mesa")
+        for name in ("mesa-utils", "mesa-utils-bin"):
+            self.assertFalse(self.reported(rule, name), name)
+        self.assertTrue(self.reported(rule, "mesa"))
+
+
 class GitServerVim(unittest.TestCase):
     """server-git (Ubuntu 22.04.5 jammy, kernel 5.15.0-203-generic, x86_64): the vim packages were removed, `xxd` (a helper built
     from the vim source, source package vim) stayed, and the shipped rule of vim still reported it: "xxd 2:8.2.3995-1ubuntu2.36: 169 CVEs

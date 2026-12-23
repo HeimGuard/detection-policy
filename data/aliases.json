@@ -22,7 +22,18 @@
  },
  "python:python": {
   "dpkg": ["^python3(\\.\\d+)?(-minimal)?$"],
+  "exclude": ["^python[23]?(-minimal)?$"],
   "examples": [{"Name": "python3.12", "Source": "dpkg"}, {"Name": "Python 3.12.1 (64-bit)", "Source": "registry"}]
+ },
+ "mesa3d:mesa": {
+  "exclude": ["^mesa-utils($|-)"],
+  "examples": [{"Name": "mesa", "Source": "dpkg"}]
+ },
+ "microsoft:edge_chromium": {
+  "exact": true,
+  "names": ["^microsoft edge$", "^microsoft-edge-(stable|beta|dev)$"],
+  "dpkg": ["^microsoft-edge-(stable|beta|dev)$"],
+  "examples": [{"Name": "Microsoft Edge", "Source": "registry"}, {"Name": "microsoft-edge-stable", "Source": "dpkg"}]
  },
  "docker:docker": {
   "exact": true,
