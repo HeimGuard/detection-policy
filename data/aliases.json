@@ -51,5 +51,45 @@
   "exact": true,
   "names": ["^onlyoffice$", "^onlyoffice[ -]?(workspace|community[ -]?server|document[ -]?server)", "^communityserver$"],
   "examples": [{"Name": "ONLYOFFICE Workspace", "Source": "registry"}]
+ },
+ "cybozu:office": {
+  "exact": true,
+  "names": ["^cybozu office"],
+  "examples": [{"Name": "Cybozu Office", "Source": "registry"}]
+ },
+ "synology:assistant": {
+  "exact": true,
+  "names": ["^synology assistant"],
+  "examples": [{"Name": "Synology Assistant (remove only)", "Source": "registry"}]
+ },
+ "microsoft:sql_server_2014": {
+  "exact": true,
+  "names": ["^(microsoft )?sql server 2014( \\((64|32)-bit\\))?$", "^(microsoft )?sql server 2014 (express )?localdb", "^sql server 2014 database engine services"],
+  "examples": [{"Name": "Microsoft SQL Server 2014 (64-bit)", "Source": "registry"}]
+ },
+ "microsoft:sql_server_2016": {
+  "exact": true,
+  "names": ["^(microsoft )?sql server 2016( \\((64|32)-bit\\))?$", "^(microsoft )?sql server 2016 (express )?localdb", "^sql server 2016 database engine services"],
+  "examples": [{"Name": "Microsoft SQL Server 2016 (64-bit)", "Source": "registry"}]
+ },
+ "microsoft:sql_server_2017": {
+  "exact": true,
+  "names": ["^(microsoft )?sql server 2017( \\((64|32)-bit\\))?$", "^(microsoft )?sql server 2017 (express )?localdb", "^sql server 2017 database engine services"],
+  "examples": [{"Name": "Microsoft SQL Server 2017 (64-bit)", "Source": "registry"}]
+ },
+ "microsoft:sql_server_2019": {
+  "exact": true,
+  "names": ["^(microsoft )?sql server 2019( \\((64|32)-bit\\))?$", "^(microsoft )?sql server 2019 (express )?localdb", "^sql server 2019 database engine services"],
+  "examples": [{"Name": "Microsoft SQL Server 2019 (64-bit)", "Source": "registry"}]
+ },
+ "microsoft:sql_server_2022": {
+  "exact": true,
+  "names": ["^(microsoft )?sql server 2022( \\((64|32)-bit\\))?$", "^(microsoft )?sql server 2022 (express )?localdb", "^sql server 2022 database engine services"],
+  "examples": [{"Name": "Microsoft SQL Server 2022 (64-bit)", "Source": "registry"}]
+ },
+ "microsoft:sql_server_2025": {
+  "exact": true,
+  "names": ["^(microsoft )?sql server 2025( \\((64|32)-bit\\))?$", "^(microsoft )?sql server 2025 (express )?localdb", "^sql server 2025 database engine services"],
+  "examples": [{"Name": "Microsoft SQL Server 2025 (64-bit)", "Source": "registry"}]
  }
 }

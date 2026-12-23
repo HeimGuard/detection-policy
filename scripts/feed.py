@@ -539,6 +539,24 @@ def manifest_files():
     return files
 
 
+# What the server takes (SecurityFeed of Laravel-MDM-Server: MAX_FILES, MAX_FILE_BYTES, MAX_TOTAL_BYTES; change both). A feed over them
+# is refused whole, so every correction of a rule stops arriving: it was so from 2048 files / 16 MiB in December 2026.
+SERVER_MAX_FILES = 8192
+SERVER_MAX_FILE_BYTES = 4 * 1024 * 1024
+SERVER_MAX_TOTAL_BYTES = 64 * 1024 * 1024
+
+
+def limit_errors(files):
+    """Errors for a feed the server would refuse; `policies/` are not read by it."""
+    sizes = {name: (ROOT / name).stat().st_size for name in files if not name.startswith("policies/")}
+    errors = [f"{name}: larger than {SERVER_MAX_FILE_BYTES} bytes, the server refuses the feed" for name, size in sizes.items() if size > SERVER_MAX_FILE_BYTES]
+    if len(sizes) > SERVER_MAX_FILES:
+        errors.append(f"{len(sizes)} files, the server takes at most {SERVER_MAX_FILES}")
+    if sum(sizes.values()) > SERVER_MAX_TOTAL_BYTES:
+        errors.append(f"{sum(sizes.values())} bytes, the server takes at most {SERVER_MAX_TOTAL_BYTES}")
+    return errors
+
+
 def build():
     mf = ROOT / "manifest.json"
     version = json.loads(mf.read_text())["version"] if mf.exists() else "0.0.0"
@@ -566,6 +584,8 @@ def check():
         if key in seen:
             errors.append(f"{rel}: duplicate key {key}")
         seen.add(key)
+
+    errors += limit_errors(manifest_files())
 
     mf = ROOT / "manifest.json"
     if not mf.exists():
