@@ -694,6 +694,10 @@ def make_fixture(rule, product, ranges, info, cids, fixes):
     def hit(item):
         return feed.test(rule["when"], item)
 
+    # A product whose alias is `exact` is not called like its CPE ("office" of cybozu is not any office): prove it by what a device calls it.
+    alias = alias_of(product)
+    if alias.get("exact") and alias.get("examples") and not any(hit({"Name": name, "Version": v, "Source": "x"}) for v in inside):
+        name = alias["examples"][0]["Name"]
     positive_version = next((v for v in inside if hit({"Name": name, "Version": v, "Source": "x"})), None)
     negative_version = next((v for v in outside if not hit({"Name": name, "Version": v, "Source": "x"})), None)
     if positive_version is None or negative_version is None:
