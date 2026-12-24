@@ -20,8 +20,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-09",
-    "relation": 2,
+    "checked": "2026-12-24",
+    "relation": 3,
     "sources": {}
    }
   },
@@ -1396,8 +1396,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-11-26",
-    "relation": 2,
+    "checked": "2026-12-24",
+    "relation": 3,
     "sources": {}
    }
   },
@@ -1867,9 +1867,28 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-09",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "dapper": [
+       "released",
+       "2.0.55-4ubuntu2.2"
+      ],
+      "edgy": [
+       "released",
+       "2.0.55-4ubuntu4.1"
+      ],
+      "feisty": [
+       "released",
+       "2.2.3-3.2ubuntu0.1"
+      ],
+      "upstream": [
+       "needs-triage",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2004-0542": {
@@ -2066,9 +2085,28 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-09",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "dapper": [
+       "released",
+       "2.0.55-4ubuntu2.2"
+      ],
+      "edgy": [
+       "released",
+       "2.0.55-4ubuntu4.1"
+      ],
+      "feisty": [
+       "released",
+       "2.2.3-3.2ubuntu0.1"
+      ],
+      "upstream": [
+       "needs-triage",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2004-0751": {
@@ -2455,8 +2493,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-09",
-    "relation": 2,
+    "checked": "2026-12-24",
+    "relation": 3,
     "sources": {}
    }
   },
@@ -2963,8 +3001,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-09",
-    "relation": 2,
+    "checked": "2026-12-24",
+    "relation": 3,
     "sources": {}
    }
   },
@@ -3478,9 +3516,28 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-11-26",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "dapper": [
+       "released",
+       "2.0.55-4ubuntu2.2"
+      ],
+      "edgy": [
+       "released",
+       "2.0.55-4ubuntu4.1"
+      ],
+      "feisty": [
+       "released",
+       "2.2.3-3.2ubuntu0.1"
+      ],
+      "upstream": [
+       "needs-triage",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2005-1476": {
@@ -29952,9 +30009,32 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-09",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "dapper": [
+       "not-affected",
+       ""
+      ],
+      "hardy": [
+       "released",
+       "2.2.8-1ubuntu0.10"
+      ],
+      "intrepid": [
+       "released",
+       "2.2.9-7ubuntu3.2"
+      ],
+      "jaunty": [
+       "released",
+       "2.2.11-2ubuntu2.2"
+      ],
+      "upstream": [
+       "released",
+       "2.3.3"
+      ]
+     }
+    }
    }
   },
   "CVE-2009-1891": {
@@ -33254,9 +33334,172 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-09",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "artful": [
+       "not-affected",
+       ""
+      ],
+      "bionic": [
+       "not-affected",
+       ""
+      ],
+      "cosmic": [
+       "not-affected",
+       ""
+      ],
+      "dapper": [
+       "not-affected",
+       ""
+      ],
+      "disco": [
+       "not-affected",
+       ""
+      ],
+      "eoan": [
+       "not-affected",
+       ""
+      ],
+      "focal": [
+       "not-affected",
+       ""
+      ],
+      "groovy": [
+       "not-affected",
+       ""
+      ],
+      "hardy": [
+       "not-affected",
+       ""
+      ],
+      "hirsute": [
+       "not-affected",
+       ""
+      ],
+      "impish": [
+       "not-affected",
+       ""
+      ],
+      "intrepid": [
+       "not-affected",
+       ""
+      ],
+      "jammy": [
+       "not-affected",
+       ""
+      ],
+      "jaunty": [
+       "not-affected",
+       ""
+      ],
+      "karmic": [
+       "not-affected",
+       ""
+      ],
+      "kinetic": [
+       "not-affected",
+       ""
+      ],
+      "lucid": [
+       "not-affected",
+       ""
+      ],
+      "lunar": [
+       "not-affected",
+       ""
+      ],
+      "mantic": [
+       "not-affected",
+       ""
+      ],
+      "maverick": [
+       "not-affected",
+       ""
+      ],
+      "natty": [
+       "not-affected",
+       ""
+      ],
+      "noble": [
+       "not-affected",
+       ""
+      ],
+      "oneiric": [
+       "not-affected",
+       ""
+      ],
+      "oracular": [
+       "not-affected",
+       ""
+      ],
+      "plucky": [
+       "not-affected",
+       ""
+      ],
+      "precise": [
+       "not-affected",
+       ""
+      ],
+      "quantal": [
+       "not-affected",
+       ""
+      ],
+      "questing": [
+       "not-affected",
+       ""
+      ],
+      "raring": [
+       "not-affected",
+       ""
+      ],
+      "resolute": [
+       "not-affected",
+       ""
+      ],
+      "saucy": [
+       "not-affected",
+       ""
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "trusty": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "needs-triage",
+       ""
+      ],
+      "utopic": [
+       "not-affected",
+       ""
+      ],
+      "vivid": [
+       "not-affected",
+       ""
+      ],
+      "wily": [
+       "not-affected",
+       ""
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ],
+      "yakkety": [
+       "not-affected",
+       ""
+      ],
+      "zesty": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2009-3720": {
@@ -36585,9 +36828,36 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-09",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "dapper": [
+       "not-affected",
+       ""
+      ],
+      "hardy": [
+       "not-affected",
+       ""
+      ],
+      "intrepid": [
+       "not-affected",
+       ""
+      ],
+      "jaunty": [
+       "not-affected",
+       ""
+      ],
+      "karmic": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "2.3.7"
+      ]
+     }
+    }
    }
   },
   "CVE-2010-0433": {
@@ -38592,9 +38862,36 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-09",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "vlc": {
+      "hardy": [
+       "ignored",
+       ""
+      ],
+      "lucid": [
+       "not-affected",
+       ""
+      ],
+      "maverick": [
+       "not-affected",
+       ""
+      ],
+      "natty": [
+       "not-affected",
+       ""
+      ],
+      "oneiric": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "1.0.6-1"
+      ]
+     }
+    }
    }
   },
   "CVE-2010-1442": {
@@ -39351,9 +39648,36 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-09",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "vlc": {
+      "hardy": [
+       "ignored",
+       ""
+      ],
+      "lucid": [
+       "not-affected",
+       ""
+      ],
+      "maverick": [
+       "not-affected",
+       ""
+      ],
+      "natty": [
+       "not-affected",
+       ""
+      ],
+      "oneiric": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "1.0.1-1"
+      ]
+     }
+    }
    }
   },
   "CVE-2010-2063": {
@@ -54886,9 +55210,32 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-09",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "hardy": [
+       "released",
+       "2.2.8-1ubuntu0.21"
+      ],
+      "lucid": [
+       "released",
+       "2.2.14-5ubuntu8.6"
+      ],
+      "maverick": [
+       "released",
+       "2.2.16-1ubuntu3.3"
+      ],
+      "natty": [
+       "released",
+       "2.2.17-1ubuntu1.2"
+      ],
+      "upstream": [
+       "released",
+       "2.2.20-1"
+      ]
+     }
+    }
    }
   },
   "CVE-2011-3232": {
@@ -93996,9 +94343,32 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-09",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "lucid": [
+       "released",
+       "2.2.14-5ubuntu8.12"
+      ],
+      "precise": [
+       "released",
+       "2.2.22-1ubuntu1.4"
+      ],
+      "quantal": [
+       "released",
+       "2.2.22-6ubuntu2.3"
+      ],
+      "raring": [
+       "released",
+       "2.2.22-6ubuntu5.1"
+      ],
+      "upstream": [
+       "needs-triage",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2013-1868": {
@@ -94144,9 +94514,32 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-09",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "lucid": [
+       "released",
+       "2.2.14-5ubuntu8.12"
+      ],
+      "precise": [
+       "released",
+       "2.2.22-1ubuntu1.4"
+      ],
+      "quantal": [
+       "released",
+       "2.2.22-6ubuntu2.3"
+      ],
+      "raring": [
+       "released",
+       "2.2.22-6ubuntu5.1"
+      ],
+      "upstream": [
+       "released",
+       "2.2.25"
+      ]
+     }
+    }
    }
   },
   "CVE-2013-1954": {
@@ -100329,9 +100722,32 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-09",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "lucid": [
+       "released",
+       "2.2.14-5ubuntu8.13"
+      ],
+      "precise": [
+       "released",
+       "2.2.22-1ubuntu1.5"
+      ],
+      "quantal": [
+       "released",
+       "2.2.22-6ubuntu2.4"
+      ],
+      "saucy": [
+       "released",
+       "2.4.6-2ubuntu2.2"
+      ],
+      "upstream": [
+       "released",
+       "2.4.8"
+      ]
+     }
+    }
    }
   },
   "CVE-2013-6449": {
@@ -104067,9 +104483,28 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-09",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "lucid": [
+       "released",
+       "2.2.14-5ubuntu8.14"
+      ],
+      "precise": [
+       "released",
+       "2.2.22-1ubuntu1.7"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.1"
+      ],
+      "upstream": [
+       "released",
+       "2.4.10"
+      ]
+     }
+    }
    }
   },
   "CVE-2014-0231": {
@@ -111843,9 +112278,60 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-09",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "vlc": {
+      "lucid": [
+       "ignored",
+       ""
+      ],
+      "precise": [
+       "ignored",
+       ""
+      ],
+      "quantal": [
+       "ignored",
+       ""
+      ],
+      "saucy": [
+       "ignored",
+       ""
+      ],
+      "trusty": [
+       "released",
+       "2.1.4-0ubuntu14.04.1"
+      ],
+      "upstream": [
+       "released",
+       "2.1.4-1"
+      ],
+      "utopic": [
+       "released",
+       "2.1.4-1"
+      ],
+      "vivid": [
+       "released",
+       "2.1.4-1"
+      ],
+      "wily": [
+       "released",
+       "2.1.4-1"
+      ],
+      "xenial": [
+       "released",
+       "2.1.4-1"
+      ],
+      "yakkety": [
+       "released",
+       "2.1.4-1"
+      ],
+      "zesty": [
+       "released",
+       "2.1.4-1"
+      ]
+     }
+    }
    }
   },
   "CVE-2014-1692": {
@@ -119172,9 +119658,52 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-10",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "docker.io": {
+      "artful": [
+       "not-affected",
+       ""
+      ],
+      "bionic": [
+       "not-affected",
+       ""
+      ],
+      "cosmic": [
+       "not-affected",
+       ""
+      ],
+      "disco": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "1.8.3"
+      ],
+      "vivid": [
+       "ignored",
+       ""
+      ],
+      "wily": [
+       "ignored",
+       ""
+      ],
+      "xenial": [
+       "released",
+       "1.10.3-0ubuntu6"
+      ],
+      "yakkety": [
+       "ignored",
+       ""
+      ],
+      "zesty": [
+       "released",
+       "1.12.6-0ubuntu4"
+      ]
+     }
+    }
    }
   },
   "CVE-2014-8179": {
@@ -121067,9 +121596,28 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-10",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "vlc": {
+      "lucid": [
+       "not-affected",
+       ""
+      ],
+      "precise": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "needed",
+       ""
+      ],
+      "utopic": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2014-9626": {
@@ -121121,9 +121669,52 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-10",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "vlc": {
+      "lucid": [
+       "ignored",
+       ""
+      ],
+      "precise": [
+       "ignored",
+       ""
+      ],
+      "trusty": [
+       "released",
+       "2.1.6-0ubuntu14.04.1"
+      ],
+      "upstream": [
+       "released",
+       "2.1.6,2.2.0"
+      ],
+      "utopic": [
+       "released",
+       "2.2.0-0ubuntu0.14.10.1"
+      ],
+      "vivid": [
+       "not-affected",
+       ""
+      ],
+      "wily": [
+       "not-affected",
+       ""
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ],
+      "yakkety": [
+       "not-affected",
+       ""
+      ],
+      "zesty": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2014-9628": {
@@ -121148,9 +121739,52 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-10",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "vlc": {
+      "lucid": [
+       "ignored",
+       ""
+      ],
+      "precise": [
+       "ignored",
+       ""
+      ],
+      "trusty": [
+       "released",
+       "2.1.6-0ubuntu14.04.1"
+      ],
+      "upstream": [
+       "released",
+       "2.1.6,2.2.0"
+      ],
+      "utopic": [
+       "released",
+       "2.2.0-0ubuntu0.14.10.1"
+      ],
+      "vivid": [
+       "not-affected",
+       ""
+      ],
+      "wily": [
+       "not-affected",
+       ""
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ],
+      "yakkety": [
+       "not-affected",
+       ""
+      ],
+      "zesty": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2014-9629": {
@@ -133379,9 +134013,44 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-10",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "docker.io": {
+      "trusty": [
+       "released",
+       "1.6.2~dfsg1-1ubuntu4~14.04.1"
+      ],
+      "upstream": [
+       "released",
+       "1.6.1"
+      ],
+      "utopic": [
+       "ignored",
+       ""
+      ],
+      "vivid": [
+       "ignored",
+       ""
+      ],
+      "wily": [
+       "ignored",
+       ""
+      ],
+      "xenial": [
+       "released",
+       "1.6.2~dfsg1-1ubuntu4"
+      ],
+      "yakkety": [
+       "ignored",
+       ""
+      ],
+      "zesty": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2015-3631": {
@@ -167462,9 +168131,32 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-10",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "precise": [
+       "released",
+       "2.2.22-1ubuntu1.11"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.13"
+      ],
+      "upstream": [
+       "needs-triage",
+       ""
+      ],
+      "wily": [
+       "released",
+       "2.4.12-2ubuntu2.1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.1"
+      ]
+     }
+    }
    }
   },
   "CVE-2016-5388": {
@@ -177782,9 +178474,44 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-10",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "docker.io": {
+      "artful": [
+       "released",
+       "1.13.1-0ubuntu4"
+      ],
+      "bionic": [
+       "released",
+       "1.13.1-0ubuntu4"
+      ],
+      "cosmic": [
+       "released",
+       "1.13.1-0ubuntu4"
+      ],
+      "disco": [
+       "released",
+       "1.13.1-0ubuntu4"
+      ],
+      "upstream": [
+       "released",
+       "1.13.1"
+      ],
+      "xenial": [
+       "released",
+       "1.13.1-0ubuntu1~16.04.2"
+      ],
+      "yakkety": [
+       "ignored",
+       ""
+      ],
+      "zesty": [
+       "released",
+       "1.13.1-0ubuntu1~17.04.1"
+      ]
+     }
+    }
    }
   },
   "CVE-2017-0290": {
@@ -183318,9 +184045,100 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-10",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "vlc": {
+      "artful": [
+       "ignored",
+       ""
+      ],
+      "bionic": [
+       "not-affected",
+       ""
+      ],
+      "cosmic": [
+       "not-affected",
+       ""
+      ],
+      "disco": [
+       "not-affected",
+       ""
+      ],
+      "eoan": [
+       "not-affected",
+       ""
+      ],
+      "focal": [
+       "not-affected",
+       ""
+      ],
+      "groovy": [
+       "not-affected",
+       ""
+      ],
+      "hirsute": [
+       "not-affected",
+       ""
+      ],
+      "impish": [
+       "not-affected",
+       ""
+      ],
+      "jammy": [
+       "not-affected",
+       ""
+      ],
+      "kinetic": [
+       "not-affected",
+       ""
+      ],
+      "lunar": [
+       "not-affected",
+       ""
+      ],
+      "mantic": [
+       "not-affected",
+       ""
+      ],
+      "noble": [
+       "not-affected",
+       ""
+      ],
+      "oracular": [
+       "not-affected",
+       ""
+      ],
+      "plucky": [
+       "not-affected",
+       ""
+      ],
+      "questing": [
+       "not-affected",
+       ""
+      ],
+      "resolute": [
+       "not-affected",
+       ""
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "3.0.2-0+deb9u1"
+      ],
+      "xenial": [
+       "released",
+       "2.2.2-5ubuntu0.16.04.5+esm5"
+      ],
+      "zesty": [
+       "ignored",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2017-17969": {
@@ -184742,9 +185560,32 @@
    ],
    "severity": "critical",
    "ubuntu": {
-    "checked": "2026-12-10",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.16"
+      ],
+      "upstream": [
+       "pending",
+       ""
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.3"
+      ],
+      "yakkety": [
+       "released",
+       "2.4.18-2ubuntu4.2"
+      ],
+      "zesty": [
+       "released",
+       "2.4.25-3ubuntu2.1"
+      ]
+     }
+    }
    }
   },
   "CVE-2017-3238": {
@@ -197950,9 +198791,32 @@
    ],
    "severity": "critical",
    "ubuntu": {
-    "checked": "2026-12-10",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.16"
+      ],
+      "upstream": [
+       "pending",
+       ""
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.3"
+      ],
+      "yakkety": [
+       "released",
+       "2.4.18-2ubuntu4.2"
+      ],
+      "zesty": [
+       "released",
+       "2.4.25-3ubuntu2.1"
+      ]
+     }
+    }
    }
   },
   "CVE-2017-7749": {
@@ -206164,9 +207028,32 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-10",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "vlc": {
+      "trusty": [
+       "released",
+       "2.1.6-0ubuntu14.04.3"
+      ],
+      "upstream": [
+       "needs-triage",
+       ""
+      ],
+      "xenial": [
+       "released",
+       "2.2.2-5ubuntu0.16.04.3"
+      ],
+      "yakkety": [
+       "ignored",
+       ""
+      ],
+      "zesty": [
+       "released",
+       "2.2.4-14ubuntu2.1"
+      ]
+     }
+    }
    }
   },
   "CVE-2017-8313": {
@@ -206191,9 +207078,32 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-10",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "vlc": {
+      "trusty": [
+       "released",
+       "2.1.6-0ubuntu14.04.3"
+      ],
+      "upstream": [
+       "needs-triage",
+       ""
+      ],
+      "xenial": [
+       "released",
+       "2.2.2-5ubuntu0.16.04.3"
+      ],
+      "yakkety": [
+       "ignored",
+       ""
+      ],
+      "zesty": [
+       "released",
+       "2.2.4-14ubuntu2.1"
+      ]
+     }
+    }
    }
   },
   "CVE-2017-8538": {
@@ -243916,9 +244826,32 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-14",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.6"
+      ],
+      "cosmic": [
+       "released",
+       "2.4.34-1ubuntu2.1"
+      ],
+      "trusty": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "needs-triage",
+       ""
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.10"
+      ]
+     }
+    }
    }
   },
   "CVE-2019-0217": {
@@ -243970,9 +244903,52 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-14",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.6"
+      ],
+      "cosmic": [
+       "released",
+       "2.4.34-1ubuntu2.1"
+      ],
+      "disco": [
+       "released",
+       "2.4.38-2ubuntu2"
+      ],
+      "eoan": [
+       "released",
+       "2.4.38-2ubuntu2"
+      ],
+      "focal": [
+       "released",
+       "2.4.38-2ubuntu2"
+      ],
+      "groovy": [
+       "released",
+       "2.4.38-2ubuntu2"
+      ],
+      "hirsute": [
+       "released",
+       "2.4.38-2ubuntu2"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22"
+      ],
+      "upstream": [
+       "needs-triage",
+       ""
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.10"
+      ]
+     }
+    }
    }
   },
   "CVE-2019-0221": {
@@ -271879,9 +272855,84 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-14",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "python-pip": {
+      "bionic": [
+       "released",
+       "9.0.1-2.3~ubuntu1.18.04.4"
+      ],
+      "focal": [
+       "not-affected",
+       ""
+      ],
+      "groovy": [
+       "not-affected",
+       ""
+      ],
+      "hirsute": [
+       "not-affected",
+       ""
+      ],
+      "impish": [
+       "not-affected",
+       ""
+      ],
+      "jammy": [
+       "not-affected",
+       ""
+      ],
+      "kinetic": [
+       "not-affected",
+       ""
+      ],
+      "lunar": [
+       "not-affected",
+       ""
+      ],
+      "mantic": [
+       "not-affected",
+       ""
+      ],
+      "noble": [
+       "not-affected",
+       ""
+      ],
+      "oracular": [
+       "not-affected",
+       ""
+      ],
+      "plucky": [
+       "not-affected",
+       ""
+      ],
+      "questing": [
+       "not-affected",
+       ""
+      ],
+      "resolute": [
+       "not-affected",
+       ""
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "trusty": [
+       "released",
+       "1.5.4-1ubuntu4+esm6"
+      ],
+      "upstream": [
+       "released",
+       "20.0.2-1"
+      ],
+      "xenial": [
+       "released",
+       "8.1.1-2ubuntu0.6+esm13"
+      ]
+     }
+    }
    }
   },
   "CVE-2019-20923": {
@@ -275709,9 +276760,92 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-14",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "vlc": {
+      "bionic": [
+       "not-affected",
+       ""
+      ],
+      "disco": [
+       "not-affected",
+       ""
+      ],
+      "eoan": [
+       "not-affected",
+       ""
+      ],
+      "focal": [
+       "not-affected",
+       ""
+      ],
+      "groovy": [
+       "not-affected",
+       ""
+      ],
+      "hirsute": [
+       "not-affected",
+       ""
+      ],
+      "impish": [
+       "not-affected",
+       ""
+      ],
+      "jammy": [
+       "not-affected",
+       ""
+      ],
+      "kinetic": [
+       "not-affected",
+       ""
+      ],
+      "lunar": [
+       "not-affected",
+       ""
+      ],
+      "mantic": [
+       "not-affected",
+       ""
+      ],
+      "noble": [
+       "not-affected",
+       ""
+      ],
+      "oracular": [
+       "not-affected",
+       ""
+      ],
+      "plucky": [
+       "not-affected",
+       ""
+      ],
+      "questing": [
+       "not-affected",
+       ""
+      ],
+      "resolute": [
+       "not-affected",
+       ""
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "trusty": [
+       "ignored",
+       ""
+      ],
+      "upstream": [
+       "needs-triage",
+       ""
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2019-5460": {
@@ -275736,9 +276870,28 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-14",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "vlc": {
+      "bionic": [
+       "not-affected",
+       ""
+      ],
+      "disco": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "needs-triage",
+       ""
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2019-5461": {
@@ -308439,9 +309592,88 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-14",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.14"
+      ],
+      "eoan": [
+       "ignored",
+       ""
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.1"
+      ],
+      "groovy": [
+       "not-affected",
+       ""
+      ],
+      "hirsute": [
+       "not-affected",
+       ""
+      ],
+      "impish": [
+       "not-affected",
+       ""
+      ],
+      "jammy": [
+       "not-affected",
+       ""
+      ],
+      "kinetic": [
+       "not-affected",
+       ""
+      ],
+      "lunar": [
+       "not-affected",
+       ""
+      ],
+      "mantic": [
+       "not-affected",
+       ""
+      ],
+      "noble": [
+       "not-affected",
+       ""
+      ],
+      "oracular": [
+       "not-affected",
+       ""
+      ],
+      "plucky": [
+       "not-affected",
+       ""
+      ],
+      "questing": [
+       "not-affected",
+       ""
+      ],
+      "resolute": [
+       "not-affected",
+       ""
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "trusty": [
+       "needed",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "2.4.42"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17"
+      ]
+     }
+    }
    }
   },
   "CVE-2020-1933": {
@@ -308498,9 +309730,88 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-14",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.14"
+      ],
+      "eoan": [
+       "ignored",
+       ""
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.1"
+      ],
+      "groovy": [
+       "not-affected",
+       ""
+      ],
+      "hirsute": [
+       "not-affected",
+       ""
+      ],
+      "impish": [
+       "not-affected",
+       ""
+      ],
+      "jammy": [
+       "not-affected",
+       ""
+      ],
+      "kinetic": [
+       "not-affected",
+       ""
+      ],
+      "lunar": [
+       "not-affected",
+       ""
+      ],
+      "mantic": [
+       "not-affected",
+       ""
+      ],
+      "noble": [
+       "not-affected",
+       ""
+      ],
+      "oracular": [
+       "not-affected",
+       ""
+      ],
+      "plucky": [
+       "not-affected",
+       ""
+      ],
+      "questing": [
+       "not-affected",
+       ""
+      ],
+      "resolute": [
+       "not-affected",
+       ""
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "trusty": [
+       "needed",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "2.4.42"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17"
+      ]
+     }
+    }
    }
   },
   "CVE-2020-1935": {
@@ -311845,9 +313156,84 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-14",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "vlc": {
+      "bionic": [
+       "not-affected",
+       ""
+      ],
+      "focal": [
+       "not-affected",
+       ""
+      ],
+      "groovy": [
+       "ignored",
+       ""
+      ],
+      "hirsute": [
+       "ignored",
+       ""
+      ],
+      "impish": [
+       "ignored",
+       ""
+      ],
+      "jammy": [
+       "not-affected",
+       ""
+      ],
+      "kinetic": [
+       "not-affected",
+       ""
+      ],
+      "lunar": [
+       "not-affected",
+       ""
+      ],
+      "mantic": [
+       "not-affected",
+       ""
+      ],
+      "noble": [
+       "not-affected",
+       ""
+      ],
+      "oracular": [
+       "not-affected",
+       ""
+      ],
+      "plucky": [
+       "not-affected",
+       ""
+      ],
+      "questing": [
+       "not-affected",
+       ""
+      ],
+      "resolute": [
+       "not-affected",
+       ""
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "trusty": [
+       "ignored",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "3.0.12"
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2020-26950": {
@@ -328644,9 +330030,80 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-14",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "docker.io": {
+      "bionic": [
+       "released",
+       "20.10.7-0ubuntu1~18.04.1"
+      ],
+      "focal": [
+       "released",
+       "20.10.7-0ubuntu1~20.04.1"
+      ],
+      "groovy": [
+       "ignored",
+       ""
+      ],
+      "hirsute": [
+       "released",
+       "20.10.7-0ubuntu1~21.04.1"
+      ],
+      "impish": [
+       "not-affected",
+       ""
+      ],
+      "jammy": [
+       "not-affected",
+       ""
+      ],
+      "kinetic": [
+       "not-affected",
+       ""
+      ],
+      "lunar": [
+       "not-affected",
+       ""
+      ],
+      "mantic": [
+       "not-affected",
+       ""
+      ],
+      "noble": [
+       "not-affected",
+       ""
+      ],
+      "oracular": [
+       "not-affected",
+       ""
+      ],
+      "plucky": [
+       "not-affected",
+       ""
+      ],
+      "questing": [
+       "not-affected",
+       ""
+      ],
+      "resolute": [
+       "not-affected",
+       ""
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "20.10.3"
+      ],
+      "xenial": [
+       "released",
+       "18.09.7-0ubuntu1~16.04.9+esm3"
+      ]
+     }
+    }
    }
   },
   "CVE-2021-21285": {
@@ -328683,9 +330140,80 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-15",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "docker.io": {
+      "bionic": [
+       "released",
+       "20.10.7-0ubuntu1~18.04.1"
+      ],
+      "focal": [
+       "released",
+       "20.10.7-0ubuntu1~20.04.1"
+      ],
+      "groovy": [
+       "ignored",
+       ""
+      ],
+      "hirsute": [
+       "released",
+       "20.10.7-0ubuntu1~21.04.1"
+      ],
+      "impish": [
+       "not-affected",
+       ""
+      ],
+      "jammy": [
+       "not-affected",
+       ""
+      ],
+      "kinetic": [
+       "not-affected",
+       ""
+      ],
+      "lunar": [
+       "not-affected",
+       ""
+      ],
+      "mantic": [
+       "not-affected",
+       ""
+      ],
+      "noble": [
+       "not-affected",
+       ""
+      ],
+      "oracular": [
+       "not-affected",
+       ""
+      ],
+      "plucky": [
+       "not-affected",
+       ""
+      ],
+      "questing": [
+       "not-affected",
+       ""
+      ],
+      "resolute": [
+       "not-affected",
+       ""
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "needs-triage",
+       ""
+      ],
+      "xenial": [
+       "released",
+       "18.09.7-0ubuntu1~16.04.9+esm3"
+      ]
+     }
+    }
    }
   },
   "CVE-2021-21300": {
@@ -351860,9 +353388,44 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-15",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.17"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.5"
+      ],
+      "hirsute": [
+       "released",
+       "2.4.46-4ubuntu1.2"
+      ],
+      "impish": [
+       "released",
+       "2.4.48-3.1ubuntu2"
+      ],
+      "jammy": [
+       "released",
+       "2.4.48-3.1ubuntu2"
+      ],
+      "trusty": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "2.4.48-4"
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2021-33500": {
@@ -353281,9 +354844,44 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-16",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "not-affected",
+       ""
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.5"
+      ],
+      "hirsute": [
+       "released",
+       "2.4.46-4ubuntu1.2"
+      ],
+      "impish": [
+       "released",
+       "2.4.48-3.1ubuntu2"
+      ],
+      "jammy": [
+       "released",
+       "2.4.48-3.1ubuntu2"
+      ],
+      "trusty": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "2.4.49-1"
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2021-3618": {
@@ -368034,9 +369632,44 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-15",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.21"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.9"
+      ],
+      "hirsute": [
+       "released",
+       "2.4.46-4ubuntu1.5"
+      ],
+      "impish": [
+       "released",
+       "2.4.48-3.1ubuntu3.2"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu1"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm3"
+      ],
+      "upstream": [
+       "released",
+       "2.4.52"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm4"
+      ]
+     }
+    }
    }
   },
   "CVE-2021-44531": {
@@ -368707,9 +370340,44 @@
    ],
    "severity": "critical",
    "ubuntu": {
-    "checked": "2026-12-15",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.21"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.9"
+      ],
+      "hirsute": [
+       "released",
+       "2.4.46-4ubuntu1.5"
+      ],
+      "impish": [
+       "released",
+       "2.4.48-3.1ubuntu3.2"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu1"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm3"
+      ],
+      "upstream": [
+       "released",
+       "2.4.52"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm4"
+      ]
+     }
+    }
    }
   },
   "CVE-2021-46657": {
@@ -390626,8 +392294,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-15",
-    "relation": 2,
+    "checked": "2026-12-24",
+    "relation": 3,
     "sources": {}
    }
   },
@@ -391374,9 +393042,44 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-15",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.24"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.12"
+      ],
+      "impish": [
+       "released",
+       "2.4.48-3.1ubuntu3.5"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.1"
+      ],
+      "kinetic": [
+       "released",
+       "2.4.54-2ubuntu1"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm5"
+      ],
+      "upstream": [
+       "released",
+       "2.4.54-1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm6"
+      ]
+     }
+    }
    }
   },
   "CVE-2022-26381": {
@@ -396574,9 +398277,44 @@
    ],
    "severity": "critical",
    "ubuntu": {
-    "checked": "2026-12-15",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.24"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.12"
+      ],
+      "impish": [
+       "released",
+       "2.4.48-3.1ubuntu3.5"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.1"
+      ],
+      "kinetic": [
+       "released",
+       "2.4.54-2ubuntu1"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm6"
+      ],
+      "upstream": [
+       "released",
+       "2.4.54-1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm6"
+      ]
+     }
+    }
    }
   },
   "CVE-2022-2862": {
@@ -400181,9 +401919,44 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-15",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.24"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.12"
+      ],
+      "impish": [
+       "released",
+       "2.4.48-3.1ubuntu3.5"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.1"
+      ],
+      "kinetic": [
+       "released",
+       "2.4.54-2ubuntu1"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm8"
+      ],
+      "upstream": [
+       "released",
+       "2.4.54-1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm6"
+      ]
+     }
+    }
    }
   },
   "CVE-2022-3060": {
@@ -403992,9 +405765,44 @@
    ],
    "severity": "critical",
    "ubuntu": {
-    "checked": "2026-12-15",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.24"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.12"
+      ],
+      "impish": [
+       "released",
+       "2.4.48-3.1ubuntu3.5"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.1"
+      ],
+      "kinetic": [
+       "released",
+       "2.4.54-2ubuntu1"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm8"
+      ],
+      "upstream": [
+       "released",
+       "2.4.54-1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm6"
+      ]
+     }
+    }
    }
   },
   "CVE-2022-32081": {
@@ -417729,9 +419537,68 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-15",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "vlc": {
+      "bionic": [
+       "released",
+       "3.0.8-0ubuntu18.04.1+esm1"
+      ],
+      "focal": [
+       "released",
+       "3.0.9.2-1ubuntu0.1~esm1"
+      ],
+      "jammy": [
+       "released",
+       "3.0.16-1ubuntu0.1~esm1"
+      ],
+      "kinetic": [
+       "released",
+       "3.0.17.4-5ubuntu0.1"
+      ],
+      "lunar": [
+       "not-affected",
+       ""
+      ],
+      "mantic": [
+       "not-affected",
+       ""
+      ],
+      "noble": [
+       "not-affected",
+       ""
+      ],
+      "oracular": [
+       "not-affected",
+       ""
+      ],
+      "plucky": [
+       "not-affected",
+       ""
+      ],
+      "questing": [
+       "not-affected",
+       ""
+      ],
+      "resolute": [
+       "not-affected",
+       ""
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "3.0.18-1"
+      ],
+      "xenial": [
+       "released",
+       "2.2.2-5ubuntu0.16.04.5+esm2"
+      ]
+     }
+    }
    }
   },
   "CVE-2022-4138": {
@@ -442622,9 +444489,44 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-15",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "not-affected",
+       ""
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.14"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.4"
+      ],
+      "kinetic": [
+       "released",
+       "2.4.54-2ubuntu1.2"
+      ],
+      "lunar": [
+       "released",
+       "2.4.55-1ubuntu2"
+      ],
+      "trusty": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "2.4.56"
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2023-27534": {
@@ -449197,9 +451099,44 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-15",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.27+esm1"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.15"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.7"
+      ],
+      "lunar": [
+       "released",
+       "2.4.55-1ubuntu2.1"
+      ],
+      "mantic": [
+       "released",
+       "2.4.57-2ubuntu2.1"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm9"
+      ],
+      "upstream": [
+       "released",
+       "2.4.58-1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm11"
+      ]
+     }
+    }
    }
   },
   "CVE-2023-3115": {
@@ -501271,9 +503208,52 @@
    ],
    "severity": "critical",
    "ubuntu": {
-    "checked": "2026-12-16",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.27+esm4"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.23"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.16"
+      ],
+      "mantic": [
+       "released",
+       "2.4.57-2ubuntu2.5"
+      ],
+      "noble": [
+       "released",
+       "2.4.58-1ubuntu8.8"
+      ],
+      "oracular": [
+       "released",
+       "2.4.62-1ubuntu1.1"
+      ],
+      "plucky": [
+       "released",
+       "2.4.62-1ubuntu1"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm10"
+      ],
+      "upstream": [
+       "released",
+       "2.4.60-1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm14"
+      ]
+     }
+    }
    }
   },
   "CVE-2024-38475": {
@@ -501298,9 +503278,52 @@
    ],
    "severity": "critical",
    "ubuntu": {
-    "checked": "2026-12-16",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.27+esm3"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.19"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.10"
+      ],
+      "mantic": [
+       "released",
+       "2.4.57-2ubuntu2.5"
+      ],
+      "noble": [
+       "released",
+       "2.4.58-1ubuntu8.2"
+      ],
+      "oracular": [
+       "released",
+       "2.4.62-1ubuntu1"
+      ],
+      "plucky": [
+       "released",
+       "2.4.62-1ubuntu1"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm10"
+      ],
+      "upstream": [
+       "released",
+       "2.4.60-1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm13"
+      ]
+     }
+    }
    }
   },
   "CVE-2024-38476": {
@@ -501325,9 +503348,60 @@
    ],
    "severity": "critical",
    "ubuntu": {
-    "checked": "2026-12-16",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.27+esm3"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.19"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.10"
+      ],
+      "mantic": [
+       "released",
+       "2.4.57-2ubuntu2.5"
+      ],
+      "noble": [
+       "released",
+       "2.4.58-1ubuntu8.2"
+      ],
+      "oracular": [
+       "released",
+       "2.4.62-1ubuntu1"
+      ],
+      "plucky": [
+       "released",
+       "2.4.62-1ubuntu1"
+      ],
+      "questing": [
+       "released",
+       "2.4.62-1ubuntu1"
+      ],
+      "resolute": [
+       "released",
+       "2.4.62-1ubuntu1"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm12"
+      ],
+      "upstream": [
+       "released",
+       "2.4.60-1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm13"
+      ]
+     }
+    }
    }
   },
   "CVE-2024-38477": {
@@ -503410,9 +505484,52 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-16",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.27+esm6"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.23+esm2"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.15"
+      ],
+      "noble": [
+       "released",
+       "2.4.58-1ubuntu8.7"
+      ],
+      "plucky": [
+       "released",
+       "2.4.63-1ubuntu1.1"
+      ],
+      "questing": [
+       "released",
+       "2.4.64-1ubuntu2"
+      ],
+      "resolute": [
+       "released",
+       "2.4.64-1ubuntu2"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm12"
+      ],
+      "upstream": [
+       "released",
+       "2.4.64-1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm16"
+      ]
+     }
+    }
    }
   },
   "CVE-2024-4278": {
@@ -505846,9 +507963,52 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-16",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.27+esm6"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.23+esm2"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.15"
+      ],
+      "noble": [
+       "released",
+       "2.4.58-1ubuntu8.7"
+      ],
+      "plucky": [
+       "released",
+       "2.4.63-1ubuntu1.1"
+      ],
+      "questing": [
+       "released",
+       "2.4.64-1ubuntu2"
+      ],
+      "resolute": [
+       "released",
+       "2.4.64-1ubuntu2"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm12"
+      ],
+      "upstream": [
+       "released",
+       "2.4.64-1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm16"
+      ]
+     }
+    }
    }
   },
   "CVE-2024-47263": {
@@ -553358,9 +555518,44 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-16",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.27+esm6"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.23+esm2"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.15"
+      ],
+      "noble": [
+       "released",
+       "2.4.58-1ubuntu8.7"
+      ],
+      "plucky": [
+       "released",
+       "2.4.63-1ubuntu1.1"
+      ],
+      "trusty": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "2.4.64-1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm16"
+      ]
+     }
+    }
    }
   },
   "CVE-2025-5315": {
@@ -560122,9 +562317,56 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-21",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "python-urllib3": {
+      "bionic": [
+       "not-affected",
+       ""
+      ],
+      "focal": [
+       "released",
+       "1.25.8-2ubuntu0.4+esm2"
+      ],
+      "jammy": [
+       "released",
+       "1.26.5-1~exp1ubuntu0.4"
+      ],
+      "noble": [
+       "released",
+       "2.0.7-1ubuntu0.3"
+      ],
+      "plucky": [
+       "released",
+       "2.3.0-2ubuntu0.2"
+      ],
+      "questing": [
+       "released",
+       "2.3.0-3ubuntu0.1"
+      ],
+      "resolute": [
+       "released",
+       "2.5.0-1ubuntu1"
+      ],
+      "stonking": [
+       "released",
+       "2.5.0-1ubuntu1"
+      ],
+      "trusty": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "needs-triage",
+       ""
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2025-66476": {
@@ -608108,9 +610350,48 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-23",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "not-affected",
+       ""
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.23+esm11"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.27"
+      ],
+      "noble": [
+       "released",
+       "2.4.58-1ubuntu8.19"
+      ],
+      "resolute": [
+       "released",
+       "2.4.66-2ubuntu2.8"
+      ],
+      "stonking": [
+       "released",
+       "2.4.68-1ubuntu6.2"
+      ],
+      "trusty": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "needs-triage",
+       ""
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2026-119672": {
@@ -637847,9 +640128,48 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-19",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "python-pip": {
+      "bionic": [
+       "released",
+       "9.0.1-2.3~ubuntu1.18.04.8+esm10"
+      ],
+      "focal": [
+       "released",
+       "20.0.2-5ubuntu1.11+esm6"
+      ],
+      "jammy": [
+       "released",
+       "22.0.2+dfsg-1ubuntu0.7+esm6"
+      ],
+      "noble": [
+       "released",
+       "24.0+dfsg-1ubuntu1.3+esm6"
+      ],
+      "resolute": [
+       "released",
+       "25.1.1+dfsg-1ubuntu2+esm6"
+      ],
+      "stonking": [
+       "needed",
+       ""
+      ],
+      "trusty": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "26.2"
+      ],
+      "xenial": [
+       "released",
+       "8.1.1-2ubuntu0.6+esm13"
+      ]
+     }
+    }
    }
   },
   "CVE-2026-13349": {
@@ -696495,9 +698815,56 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-23",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "python-urllib3": {
+      "bionic": [
+       "ignored",
+       ""
+      ],
+      "focal": [
+       "released",
+       "1.25.8-2ubuntu0.4+esm3"
+      ],
+      "jammy": [
+       "released",
+       "1.26.5-1~exp1ubuntu0.5"
+      ],
+      "noble": [
+       "released",
+       "2.0.7-1ubuntu0.4"
+      ],
+      "plucky": [
+       "released",
+       "2.3.0-2ubuntu0.3"
+      ],
+      "questing": [
+       "released",
+       "2.3.0-3ubuntu0.2"
+      ],
+      "resolute": [
+       "not-affected",
+       ""
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "trusty": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "needs-triage",
+       ""
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2026-21512": {
@@ -717889,9 +720256,44 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-11-17",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "python-django": {
+      "bionic": [
+       "ignored",
+       ""
+      ],
+      "focal": [
+       "ignored",
+       ""
+      ],
+      "jammy": [
+       "ignored",
+       ""
+      ],
+      "noble": [
+       "released",
+       "3:4.2.11-1ubuntu1.15"
+      ],
+      "questing": [
+       "released",
+       "3:5.2.4-1ubuntu2.4"
+      ],
+      "trusty": [
+       "ignored",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "5.2.13,4.2.30"
+      ],
+      "xenial": [
+       "ignored",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2026-33044": {
@@ -741074,9 +743476,48 @@
    ],
    "severity": "low",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "not-affected",
+       ""
+      ],
+      "focal": [
+       "not-affected",
+       ""
+      ],
+      "jammy": [
+       "not-affected",
+       ""
+      ],
+      "noble": [
+       "not-affected",
+       ""
+      ],
+      "resolute": [
+       "released",
+       "2.4.66-2ubuntu2.8"
+      ],
+      "stonking": [
+       "released",
+       "2.4.68-1ubuntu6.2"
+      ],
+      "trusty": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "2.4.69-1"
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2026-42371": {
@@ -746482,9 +748923,52 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.27+esm10"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.23+esm5"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.23"
+      ],
+      "noble": [
+       "released",
+       "2.4.58-1ubuntu8.15"
+      ],
+      "questing": [
+       "ignored",
+       ""
+      ],
+      "resolute": [
+       "released",
+       "2.4.66-2ubuntu2.4"
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm14"
+      ],
+      "upstream": [
+       "released",
+       "2.4.68"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm19"
+      ]
+     }
+    }
    }
   },
   "CVE-2026-44197": {
@@ -747245,9 +749729,52 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-23",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "python-urllib3": {
+      "bionic": [
+       "released",
+       "1.22-1ubuntu0.18.04.2+esm4"
+      ],
+      "focal": [
+       "released",
+       "1.25.8-2ubuntu0.4+esm5"
+      ],
+      "jammy": [
+       "released",
+       "1.26.5-1~exp1ubuntu0.7"
+      ],
+      "noble": [
+       "released",
+       "2.0.7-1ubuntu0.7"
+      ],
+      "questing": [
+       "released",
+       "2.3.0-3ubuntu0.6"
+      ],
+      "resolute": [
+       "released",
+       "2.6.3-1ubuntu1.1"
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "trusty": [
+       "ignored",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "2.7.0"
+      ],
+      "xenial": [
+       "released",
+       "1.13.1-2ubuntu0.16.04.4+esm4"
+      ]
+     }
+    }
    }
   },
   "CVE-2026-44432": {
@@ -747271,9 +749798,52 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-23",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "python-urllib3": {
+      "bionic": [
+       "not-affected",
+       ""
+      ],
+      "focal": [
+       "not-affected",
+       ""
+      ],
+      "jammy": [
+       "not-affected",
+       ""
+      ],
+      "noble": [
+       "not-affected",
+       ""
+      ],
+      "questing": [
+       "not-affected",
+       ""
+      ],
+      "resolute": [
+       "released",
+       "2.6.3-1ubuntu1.1"
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "trusty": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "2.7.0"
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2026-44542": {
@@ -750228,9 +752798,48 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.27+esm14"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.23+esm10"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.26"
+      ],
+      "noble": [
+       "released",
+       "2.4.58-1ubuntu8.18"
+      ],
+      "resolute": [
+       "released",
+       "2.4.66-2ubuntu2.7"
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm18"
+      ],
+      "upstream": [
+       "released",
+       "2.4.69-1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm23"
+      ]
+     }
+    }
    }
   },
   "CVE-2026-46733": {
@@ -754897,9 +757506,48 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.27+esm14"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.23+esm10"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.26"
+      ],
+      "noble": [
+       "released",
+       "2.4.58-1ubuntu8.18"
+      ],
+      "resolute": [
+       "released",
+       "2.4.66-2ubuntu2.7"
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm18"
+      ],
+      "upstream": [
+       "released",
+       "2.4.69-1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm23"
+      ]
+     }
+    }
    }
   },
   "CVE-2026-47424": {
@@ -756019,9 +758667,48 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.27+esm14"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.23+esm10"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.26"
+      ],
+      "noble": [
+       "released",
+       "2.4.58-1ubuntu8.18"
+      ],
+      "resolute": [
+       "released",
+       "2.4.66-2ubuntu2.7"
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm18"
+      ],
+      "upstream": [
+       "released",
+       "2.4.69-1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm23"
+      ]
+     }
+    }
    }
   },
   "CVE-2026-48020": {
@@ -776152,9 +778839,48 @@
    ],
    "severity": "critical",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.27+esm12"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.23+esm8"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.24"
+      ],
+      "noble": [
+       "released",
+       "2.4.58-1ubuntu8.16"
+      ],
+      "resolute": [
+       "released",
+       "2.4.66-2ubuntu2.5"
+      ],
+      "stonking": [
+       "released",
+       "2.4.68-1ubuntu6.1"
+      ],
+      "trusty": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "2.4.69-1"
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2026-57951": {
@@ -780475,9 +783201,48 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "not-affected",
+       ""
+      ],
+      "focal": [
+       "not-affected",
+       ""
+      ],
+      "jammy": [
+       "not-affected",
+       ""
+      ],
+      "noble": [
+       "not-affected",
+       ""
+      ],
+      "resolute": [
+       "not-affected",
+       ""
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "trusty": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "not-affected",
+       ""
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2026-5970": {
@@ -785958,9 +788723,48 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.27+esm13"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.23+esm9"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.25"
+      ],
+      "noble": [
+       "released",
+       "2.4.58-1ubuntu8.17"
+      ],
+      "resolute": [
+       "released",
+       "2.4.66-2ubuntu2.6"
+      ],
+      "stonking": [
+       "released",
+       "2.4.68-1ubuntu6.1"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm17"
+      ],
+      "upstream": [
+       "released",
+       "2.4.69-1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm22"
+      ]
+     }
+    }
    }
   },
   "CVE-2026-6335": {
@@ -786267,9 +789071,48 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "not-affected",
+       ""
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.23+esm9"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.25"
+      ],
+      "noble": [
+       "released",
+       "2.4.58-1ubuntu8.17"
+      ],
+      "resolute": [
+       "released",
+       "2.4.66-2ubuntu2.6"
+      ],
+      "stonking": [
+       "released",
+       "2.4.68-1ubuntu6.1"
+      ],
+      "trusty": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "2.4.69-1"
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2026-6392": {
@@ -827875,9 +830718,52 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-21",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "python-pip": {
+      "bionic": [
+       "not-affected",
+       ""
+      ],
+      "focal": [
+       "not-affected",
+       ""
+      ],
+      "jammy": [
+       "released",
+       "22.0.2+dfsg-1ubuntu0.7+esm5"
+      ],
+      "noble": [
+       "released",
+       "24.0+dfsg-1ubuntu1.3+esm5"
+      ],
+      "questing": [
+       "ignored",
+       ""
+      ],
+      "resolute": [
+       "released",
+       "25.1.1+dfsg-1ubuntu2+esm5"
+      ],
+      "stonking": [
+       "not-affected",
+       ""
+      ],
+      "trusty": [
+       "not-affected",
+       ""
+      ],
+      "upstream": [
+       "released",
+       "26.1.2"
+      ],
+      "xenial": [
+       "not-affected",
+       ""
+      ]
+     }
+    }
    }
   },
   "CVE-2026-86430": {
@@ -842262,9 +845148,48 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-21",
-    "relation": 2,
-    "sources": {}
+    "checked": "2026-12-24",
+    "relation": 3,
+    "sources": {
+     "apache2": {
+      "bionic": [
+       "released",
+       "2.4.29-1ubuntu4.27+esm13"
+      ],
+      "focal": [
+       "released",
+       "2.4.41-4ubuntu3.23+esm9"
+      ],
+      "jammy": [
+       "released",
+       "2.4.52-1ubuntu4.25"
+      ],
+      "noble": [
+       "released",
+       "2.4.58-1ubuntu8.17"
+      ],
+      "resolute": [
+       "released",
+       "2.4.66-2ubuntu2.6"
+      ],
+      "stonking": [
+       "released",
+       "2.4.68-1ubuntu6.1"
+      ],
+      "trusty": [
+       "released",
+       "2.4.7-1ubuntu4.22+esm17"
+      ],
+      "upstream": [
+       "released",
+       "2.4.69-1"
+      ],
+      "xenial": [
+       "released",
+       "2.4.18-2ubuntu3.17+esm22"
+      ]
+     }
+    }
    }
   },
   "CVE-2026-93577": {
