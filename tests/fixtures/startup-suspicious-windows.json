@@ -15,6 +15,30 @@
       "Name": "USER_ESRV_SVC_QUEENCREEK",
       "Location": "Task Scheduler \\",
       "Command": "\"C:\\Windows\\System32\\Wscript.exe\" //B //NoLogo \"C:\\Program Files\\Intel\\SUR\\QUEENCREEK\\x64\\task.vbs\""
+    },
+    {
+      "Name": "HeimGuard-Agent",
+      "Location": "Task Scheduler \\",
+      "Command": "PowerShell.exe -WindowStyle Hidden -File \"C:\\Users\\bob\\AppData\\Roaming\\x\\app.ps1\"",
+      "User": "SYSTEM"
+    },
+    {
+      "Name": "HeimGuard-Agent",
+      "Location": "Task Scheduler \\",
+      "Command": "PowerShell.exe -WindowStyle Hidden -ExecutionPolicy Bypass -NoLogo -File \"C:\\ProgramData\\HeimGuard\\app.ps1\" -ServerUrl \"https://mdm.example.com\"",
+      "User": "bob"
+    },
+    {
+      "Name": "HeimGuard-Winget-0123456789ab",
+      "Location": "Task Scheduler \\",
+      "Command": "C:\\WINDOWS\\System32\\conhost.exe --headless \"C:\\WINDOWS\\System32\\cmd.exe\" /v:on /c \"title HeimGuard - checking for updates & echo HeimGuard: checking for updates. This window closes by itself. & winget list & C:\\Users\\Public\\x.exe > \"C:\\WINDOWS\\Temp\\mdm-winget-0123456789abcdef0123456789abcdef.log\" 2>&1 & >>\"C:\\WINDOWS\\Temp\\mdm-winget-0123456789abcdef0123456789abcdef.log\" echo MDMEXIT=!errorlevel!\"",
+      "User": "alice"
+    },
+    {
+      "Name": "Updater",
+      "Location": "Task Scheduler \\",
+      "Command": "C:\\WINDOWS\\System32\\conhost.exe --headless \"C:\\WINDOWS\\System32\\cmd.exe\" /v:on /c \"title HeimGuard - checking for updates & echo HeimGuard: checking for updates. This window closes by itself. & winget upgrade > \"C:\\WINDOWS\\Temp\\mdm-winget-0123456789abcdef0123456789abcdef.log\" 2>&1 & >>\"C:\\WINDOWS\\Temp\\mdm-winget-0123456789abcdef0123456789abcdef.log\" echo MDMEXIT=!errorlevel!\"",
+      "User": "alice"
     }
   ],
   "negative": [
@@ -22,6 +46,36 @@
       "Name": "OneDrive",
       "Location": "Run",
       "Command": "\"C:\\Program Files\\Microsoft OneDrive\\OneDrive.exe\" /background"
+    },
+    {
+      "Name": "HeimGuard-Agent",
+      "Location": "Task Scheduler \\",
+      "Command": "PowerShell.exe -WindowStyle Hidden -ExecutionPolicy Bypass -NoLogo -File \"C:\\ProgramData\\HeimGuard\\app.ps1\" -ServerUrl \"https://mdm.example.com\"",
+      "User": "SYSTEM"
+    },
+    {
+      "Name": "Laravel-MDM-Agent",
+      "Location": "Task Scheduler \\",
+      "Command": "PowerShell.exe -WindowStyle Hidden -ExecutionPolicy Bypass -NoLogo -File \"C:\\ProgramData\\Laravel-MDM\\app.ps1\" -ServerUrl \"https://mdm.example.com\" -ReportInterval 300",
+      "User": "SYSTEM"
+    },
+    {
+      "Name": "HeimGuard-Winget-0123456789ab",
+      "Location": "Task Scheduler \\",
+      "Command": "C:\\WINDOWS\\System32\\conhost.exe --headless \"C:\\WINDOWS\\System32\\cmd.exe\" /v:on /c \"title HeimGuard - checking for updates & echo HeimGuard: checking for updates. This window closes by itself. & winget upgrade --accept-source-agreements --disable-interactivity > \"C:\\WINDOWS\\Temp\\mdm-winget-0123456789abcdef0123456789abcdef.log\" 2>&1 & >>\"C:\\WINDOWS\\Temp\\mdm-winget-0123456789abcdef0123456789abcdef.log\" echo MDMEXIT=!errorlevel!\"",
+      "User": "alice"
+    },
+    {
+      "Name": "HeimGuard-Winget-ba9876543210",
+      "Location": "Task Scheduler \\",
+      "Command": "C:\\WINDOWS\\System32\\conhost.exe --headless \"C:\\WINDOWS\\System32\\cmd.exe\" /v:on /c \"title HeimGuard - updating Citrix.Workspace & echo HeimGuard: updating Citrix.Workspace. This window closes by itself. & winget upgrade --id \"Citrix.Workspace\" --exact --silent --accept-source-agreements --accept-package-agreements --disable-interactivity --source winget > \"C:\\WINDOWS\\Temp\\mdm-winget-0123456789abcdef0123456789abcdef.log\" 2>&1 & >>\"C:\\WINDOWS\\Temp\\mdm-winget-0123456789abcdef0123456789abcdef.log\" echo MDMEXIT=!errorlevel!\"",
+      "User": "alice"
+    },
+    {
+      "Name": "Laravel-MDM-Winget-0123456789ab",
+      "Location": "Task Scheduler \\",
+      "Command": "C:\\WINDOWS\\System32\\conhost.exe --headless \"C:\\WINDOWS\\System32\\cmd.exe\" /v:on /c \"title Laravel MDM - checking KDE.KDEConnect & echo Laravel MDM: checking KDE.KDEConnect. This window closes by itself. & winget list --upgrade-available --id \"KDE.KDEConnect\" --exact --accept-source-agreements --disable-interactivity > \"C:\\WINDOWS\\Temp\\mdm-winget-0123456789abcdef0123456789abcdef.log\" 2>&1 & >>\"C:\\WINDOWS\\Temp\\mdm-winget-0123456789abcdef0123456789abcdef.log\" echo MDMEXIT=!errorlevel!\"",
+      "User": "alice"
     }
   ]
 }

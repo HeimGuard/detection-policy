@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.7",
+  "version": "2026.12.8",
   "files": {
     "parsers/linux/org.linux-passwd-password-changed.json": "517dbd5d01da1db5c0b598039ac66d4ab112a21846515e8a9dc6e6ae7ec800b5",
     "parsers/linux/org.linux-sshd-accepted.json": "cea4e1f7b7812f126a73e6cd51ef3a4fe7264363186bd6d8eb47ae41ece09755",
@@ -2748,6 +2748,6 @@
     "rules/windows/org.sigma-service-installed-from-suspicious-path.json": "2e0f0e98ade2b6b3240dc91530d66466b938af29f993317c930329d048d904b3",
     "rules/windows/org.startup-intel-queencreek.json": "ea51899e747dabf3f4b6438038dd02d806f6190f69de8169a33c32bf0aca9c15",
     "rules/windows/org.startup-mdm-enrollment-tampering.json": "849dc8fb840cbfb554cc1013187e46b47c8ed2f6898d6b412efed6a1937f4d3b",
-    "rules/windows/startup.suspicious-windows.json": "ffe72358117579900acb5f9157f9544b20735f0b2019df25fe5ea32b395da25d"
+    "rules/windows/startup.suspicious-windows.json": "d30adce76729aaa46bacea7fd169f99edc19a27ac96bebdc24498c5bde6452d1"
   }
 }

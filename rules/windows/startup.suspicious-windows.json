@@ -1,26 +1,69 @@
 {
   "key": "startup.suspicious-windows",
   "name": "Suspicious startup item",
-  "description": "Programs started with Windows from temporary folders, or through script hosts used by malware.",
+  "description": "Programs started with Windows from temporary folders, or through script hosts used by malware. The tasks of the agent itself (its boot task and its one-off winget task) are left out.",
   "severity": "medium",
   "platform": "windows",
   "source": "startup",
   "when": {
-    "any": [
+    "all": [
       {
-        "field": "Command",
-        "op": "matches",
-        "value": "\\\\(appdata\\\\local\\\\temp|windows\\\\temp|users\\\\public|\\$recycle\\.bin)\\\\"
+        "any": [
+          {
+            "field": "Command",
+            "op": "matches",
+            "value": "\\\\(appdata\\\\local\\\\temp|windows\\\\temp|users\\\\public|\\$recycle\\.bin)\\\\"
+          },
+          {
+            "field": "Command",
+            "op": "matches",
+            "value": "\\b(mshta|wscript|cscript)(\\.exe)?\\b|regsvr32.*scrobj|rundll32.*(javascript|http)"
+          },
+          {
+            "field": "Command",
+            "op": "matches",
+            "value": "(powershell|pwsh).*\\s[-/](e|enc|encodedcommand|w(indowstyle)?\\s+h(idden)?)\\b"
+          }
+        ]
       },
       {
-        "field": "Command",
-        "op": "matches",
-        "value": "\\b(mshta|wscript|cscript)(\\.exe)?\\b|regsvr32.*scrobj|rundll32.*(javascript|http)"
-      },
-      {
-        "field": "Command",
-        "op": "matches",
-        "value": "(powershell|pwsh).*\\s[-/](e|enc|encodedcommand|w(indowstyle)?\\s+h(idden)?)\\b"
+        "not": {
+          "any": [
+            {
+              "all": [
+                {
+                  "field": "Name",
+                  "op": "matches",
+                  "value": "^(HeimGuard|Laravel-MDM)-Agent$"
+                },
+                {
+                  "field": "User",
+                  "op": "eq",
+                  "value": "SYSTEM"
+                },
+                {
+                  "field": "Command",
+                  "op": "matches",
+                  "value": "^powershell(\\.exe)? -WindowStyle Hidden -ExecutionPolicy Bypass -NoLogo -File \"[a-z]:\\\\ProgramData\\\\(HeimGuard|Laravel-MDM)\\\\app\\.ps1\"( |$)"
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "field": "Name",
+                  "op": "matches",
+                  "value": "^(HeimGuard|Laravel-MDM)-Winget-[0-9a-f]{12}$"
+                },
+                {
+                  "field": "Command",
+                  "op": "matches",
+                  "value": "^([a-z]:\\\\Windows\\\\System32\\\\conhost\\.exe --headless )?\"?[a-z]:\\\\Windows\\\\System32\\\\cmd\\.exe\"? /v:on /c \"title (HeimGuard|Laravel MDM) - [A-Za-z0-9 ._+-]+ & echo (HeimGuard|Laravel MDM): [A-Za-z0-9 ._+-]+\\. This window closes by itself\\. & winget( (upgrade|list|--[a-z-]+|\"[A-Za-z0-9][A-Za-z0-9._+-]*\"|winget|msstore))+ > \"[a-z]:\\\\Windows\\\\Temp\\\\mdm-winget-[0-9a-f]{32}\\.log\" 2>&1 & >>\"[a-z]:\\\\Windows\\\\Temp\\\\mdm-winget-[0-9a-f]{32}\\.log\" echo MDMEXIT=!errorlevel!\"$"
+                }
+              ]
+            }
+          ]
+        }
       }
     ]
   },
