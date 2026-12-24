@@ -34,7 +34,7 @@
     "policies/linux/org.linux-baseline.json": "e531eb8f0778301d45c8a829ace215b68de89e67883b69546c89371c3df63a43",
     "policies/windows/org.cis-mssql-2019-2022.json": "429f8ad6782cdd4fd2c2df4ae92668c6cbee5352693b4faaeeee79ec287c96af",
     "policies/windows/org.windows-baseline.json": "868759843b9615b365e536037d075c89d2adfa280e5c8a420d150ba28d42eb10",
-    "rules/any/org.cve-.net-2b25c3bc.json": "56330b298ea0b831982b12630ade66ed4945ff11c67bc9cf2cdc165d68af8ed7",
+    "rules/any/org.cve-.net-2b25c3bc.json": "dd7d125a3df8b6ea295db2ed73e60692c33cd5a3c30a3367e8b0171ea62b7444",
     "rules/any/org.cve-.net-core-4cbd8065.json": "263ceac5c4b163e9a5fb631d1bd007288af28e96c0cd4df128d394c56efd0e60",
     "rules/any/org.cve-.net-sdk-cd2130e4.json": "bd71a0c55f2eda4976e3ab102608f38121e3e40334257abb038230c2466b2855",
     "rules/any/org.cve-365-agents-sdk-2e5e6df2.json": "3c475552a85a6ab37ee89cb987077706b4ec45a550ca594879522c0575af716f",

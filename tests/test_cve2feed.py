@@ -45,6 +45,15 @@ class Aliases(unittest.TestCase):
         self.assertTrue(feed.test(cve2feed.build_when("node.js", [("14.0.0", "14.21.3", None)], info, ["CVE-2000-1"], []),
                                   {"Name": "Node.js", "Version": "14.1.0", "Source": "registry"}))
 
+    def test_the_desktop_runtime_of_windows_is_dotnet(self):
+        # "Microsoft Windows Desktop Runtime - 8.0.14 (x86)" is .NET under a name without ".NET": it had none of the CVEs of .NET 8.
+        info = {"names": [], "fixes": [], "unaffected": []}
+        when = cve2feed.build_when(".net", [("8.0.0", "8.0.34", None)], info, ["CVE-2000-1"], [])
+        runtime = {"Name": "Microsoft Windows Desktop Runtime - 8.0.14 (x86)", "Version": "8.0.14.34613", "Source": "registry"}
+        self.assertTrue(feed.test(when, runtime))
+        self.assertFalse(feed.test(when, {**runtime, "Name": "Microsoft Windows Desktop Runtime - 8.0.34 (x86)", "Version": "8.0.34.36622"}))
+        self.assertFalse(feed.test(when, {**runtime, "Name": "Microsoft Windows Application Compatibility Fix Database"}))
+
     def test_the_aliases_are_valid(self):
         for key, entry in cve2feed.load_aliases().items():
             self.assertRegex(key, r"^[a-z0-9_.+~-]+:[a-z0-9_.+~-]+$")

@@ -38,6 +38,6 @@
   "docker:desktop",
   "pypa:pip",
   "vim:vim",
-  "mozilla:firefox"
+  "mozilla:firefox", "microsoft:.net", "microsoft:asp.net_core"
  ]
 }
