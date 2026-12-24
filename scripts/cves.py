@@ -39,6 +39,20 @@ def normal_arch(arch):
     return {"x86_64": "amd64", "x64": "amd64", "aarch64": "arm64", "armv8l": "arm64"}.get(arch, arch)
 
 
+def runs_on_os(cve, item, os_id):
+    """False for a CVE of one system only ("os": ["windows"]) on a package of another; true when the package's system is not known."""
+    if not cve.get("os"):
+        return True
+    source = str(item.get("Source") or "").strip().lower()
+    if source in ("dpkg", "snap", "flatpak", "docker"):
+        platform = "linux"
+    elif source.startswith("registry") or source in ("appx", "winget", "msi") or str(os_id or "").lower() == "windows":
+        platform = "windows"
+    else:
+        platform = "linux" if str(os_id or "").strip() else None
+    return platform is None or platform in cve["os"]
+
+
 def upstream(version):
     """The version of the project behind a package version: no epoch, no revision, no +dfsg / ~ds suffix."""
     _, up, _ = feed.dpkg_parts(str(version).strip())
@@ -136,6 +150,8 @@ def affecting(cves, item, rel=None, os_id=None, arch=None):
             continue
         if arch and cve.get("arch") and normal_arch(arch) not in [normal_arch(a) for a in cve["arch"]]:
             continue  # a CVE of the cores of another CPU family
+        if not runs_on_os(cve, item, os_id):
+            continue  # a bug of the Windows build of the program
         if dpkg and re.match(r"(?:\d+:)?1snap\d+-", str(item.get("Version") or "").strip()):
             continue  # a package that only installs the snap holds no program
         result = _dpkg(cve, item, rel, os_id) if dpkg else _other(cve, item)
