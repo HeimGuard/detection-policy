@@ -51,7 +51,7 @@ GENERIC = {"tools", "tool", "core", "server", "client", "agent", "manager", "ser
            "system", "console", "portal", "gateway", "network", "desktop", "web", "app", "application", "plugin",
            "plugins", "extension", "sdk", "api", "cli", "gui", "linux", "windows", "kernel", "mobile", "cloud"}
 # Version of how a source package of the tracker is taken as the product (2: grub2 / grub2 is one, php8.5 / php).
-UBUNTU_RELATION = 2
+UBUNTU_RELATION = 3
 # Ubuntu releases, oldest first: when a rule is too big the fixes of the oldest are dropped first.
 RELEASES = ["trusty", "xenial", "bionic", "focal", "jammy", "noble", "oracular", "plucky", "questing", "resolute"]
 # Debian releases, oldest first (sid is no release: it has no fixed version a package could be compared with).
@@ -321,7 +321,10 @@ def generic(product):
 
 
 def related(product, source):
-    """Whether an Ubuntu source package is the product (php8.5 / php, glib2.0 / glib, expat / libexpat, grub2 / grub2)."""
+    """Whether an Ubuntu source package is the product (php8.5 / php, glib2.0 / glib, expat / libexpat, grub2 / grub2), or one of
+    the "sources" data/aliases.json names for it (apache2 is http_server, python-django is django)."""
+    if source in alias_of(product).get("sources", []):
+        return True
     flat = lambda text: re.sub(r"[^a-z0-9]", "", text.lower())
     prod = flat(product)
     names = {flat(source), flat(re.sub(r"[0-9.]+$", "", source))} - {""}  # with and without its version (php8.5, php)
@@ -495,11 +498,19 @@ def alias_of(product):
     entry = {}
     for key, value in load_aliases().items():
         if key.split(":", 1)[1] == product:
-            for field in ("names", "dpkg", "exclude", "examples"):
+            for field in ("names", "dpkg", "exclude", "examples", "sources"):
                 entry.setdefault(field, []).extend(value.get(field, []))
             if value.get("exact"):
                 entry["exact"] = True
     return entry
+
+
+def other_program(pkey):
+    """Whether an "only_vendor" alias says another vendor owns the product name: the NVD's akka:http_server is not apache2, but the
+    rules are per product name, so its versions (before 10.5.3) would be judged against every Apache HTTP Server."""
+    vendor, product = pkey.split(":", 1)
+    owners = [key.split(":", 1)[0] for key, value in load_aliases().items() if key.split(":", 1)[1] == product and value.get("only_vendor")]
+    return bool(owners) and vendor not in owners
 
 
 def build_when(product, ranges, info, cids, fixes, select=False):
@@ -766,6 +777,9 @@ def generate(state):
             if generic(product):
                 skipped.append(f"{cid} {product}: the name is too generic to find")
                 continue
+            if other_program(pkey):
+                skipped.append(f"{cid} {product}: {pkey} is another program with the same name")
+                continue
             ranges = norm_ranges(raw)
             if not ranges:
                 skipped.append(f"{cid} {product}: no version range that can be written")
@@ -907,8 +921,10 @@ def refresh_ubuntu(state, limit, workers=8):
     due = []
     for cid, entry in sorted(state["cves"].items(), key=lambda c: (c[1].get("ubuntu", {}).get("checked", ""), c[0])):
         ubuntu = entry.get("ubuntu")
-        if ubuntu and not ubuntu["sources"] and ubuntu.get("relation", 1) < UBUNTU_RELATION and any(re.search(r"\d", p) for p in entry["products"]):
-            ubuntu = None  # answered with no source of the product while names with a digit (grub2) were not matched
+        if ubuntu and not ubuntu["sources"] and any(
+                (ubuntu.get("relation", 1) < 2 and re.search(r"\d", p)) or (ubuntu.get("relation", 1) < UBUNTU_RELATION
+                and alias_of(p.split(":", 1)[1]).get("sources")) for p in entry["products"]):
+            ubuntu = None  # answered with no source of the product while names with a digit (grub2) or the "sources" of the aliases were not matched
         if ubuntu:
             age = (today - datetime.strptime(ubuntu["checked"], "%Y-%m-%d").date()).days
             settled = all(status in ("released", "not-affected", "ignored") for rel in ubuntu["sources"].values()

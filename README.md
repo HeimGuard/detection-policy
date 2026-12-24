@@ -158,7 +158,9 @@ differs from `python scripts/cve2feed.py --offline`. A rule of your own has anot
   it does not report more. A product whose name says nothing (`tools`, `core`, `server`) is left out.
 - **Aliases** (`data/aliases.json`): what a device calls a product when that is not its CPE name (`nodejs` is `node.js`, `apache2` is `http_server`,
   `docker-ce` is `docker`): regular expressions for any software item (`names`) and for dpkg packages (`dpkg`), `exclude` the dpkg packages built from the source package of the product that are not the product (`xxd` is built from vim: without the editor it is no vim finding), and `examples` the rule of the product must find
-  (a rule that does not is not shipped). A product without an entry is found by its CPE name. Whether a product is recognised at all depends on the feed having
+  (a rule that does not is not shipped). `sources` are source packages of the Ubuntu / Debian trackers that are the product under another name (`apache2` is
+  `http_server`, `python-django` is `django`), so the verdict of the tracker counts for them; `only_vendor` says another vendor's product of the same name is
+  another program (`akka:http_server` is not Apache). A product without an entry is found by its CPE name. Whether a product is recognised at all depends on the feed having
   CVEs for it: see `data/watchlist.json` (`--watch N`) and `scripts/coverage.py` for what a real inventory lacks.
 - **Distribution packages**: a dpkg package is only the product when its name is (`php8.5-cli`, not `php-enum`,
   `libaccounts-glib0` or the metapackage `php-cli`); the binary packages of a source package come from its name

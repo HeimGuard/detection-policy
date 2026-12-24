@@ -44,6 +44,28 @@ class Aliases(unittest.TestCase):
         self.assertTrue(feed.test(cve2feed.build_when("node.js", [("14.0.0", "14.21.3", None)], info, ["CVE-2000-1"], []),
                                   {"Name": "Node.js", "Version": "14.1.0", "Source": "registry"}))
 
+    def test_a_source_package_with_another_name_is_the_product(self):
+        # The tracker's apache2, python-pip and python-django were no source of http_server, pip and django: its verdict was dropped,
+        # so a fix of Ubuntu Pro read "no fix available yet" and a backported one was judged by the versions of the NVD.
+        for product, source in (("http_server", "apache2"), ("vlc_media_player", "vlc"), ("docker", "docker.io"), ("pip", "python-pip"),
+                                ("django", "python-django"), ("urllib3", "python-urllib3")):
+            self.assertTrue(cve2feed.related(product, source), f"{product} / {source}")
+        self.assertFalse(cve2feed.related("redis", "python-redis"))
+        cves = cve2feed.cve_list("pip", [("CVE-2000-1", {"severity": "medium", "ubuntu": {"sources": {
+            "python-pip": {"resolute": ["released", "25.1.1+dfsg-1ubuntu2+esm5"]}}}}, [(None, "26.2", None)])])
+        self.assertEqual({"python-pip": {"resolute": ["released", "25.1.1+dfsg-1ubuntu2+esm5"]}}, cves[0]["ubuntu"])
+
+    def test_another_vendors_program_of_the_same_name_is_not_in_the_rule(self):
+        # CVE-2023-44487 of akka:http_server (before 10.5.3) was a CVE of every Apache HTTP Server, on the CISA list of exploited ones.
+        def cve(vendor):
+            return {"severity": "high", "kev": False, "desc": "x", "refs": [], "products": {f"{vendor}:http_server": [[None, "10.5.3", None]]}}
+
+        rules, _, skipped = cve2feed.generate({"cves": {"CVE-2023-44487": cve("akka"), "CVE-2000-2": cve("apache")}})
+        self.assertEqual(["CVE-2000-2"], [c["id"] for r in rules.values() for c in r["cves"]])
+        self.assertTrue(any("akka:http_server" in reason for reason in skipped))
+        # a product whose name no alias claims for one vendor is unchanged
+        self.assertFalse(cve2feed.other_program("oracle:mysql"))
+
     def test_the_aliases_are_valid(self):
         for key, entry in cve2feed.load_aliases().items():
             self.assertRegex(key, r"^[a-z0-9_.+~-]+:[a-z0-9_.+~-]+$")
