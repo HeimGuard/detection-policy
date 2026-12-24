@@ -212,6 +212,18 @@ def cvss_score(cve):
     return None
 
 
+# The words by which the NVD says a bug is of the Windows build only ("On Windows, PHP's filesystem APIs ...", "This bug only affects
+# Firefox on Windows. ..."): the versions are the same on every system, so without this a Linux package was reported for it.
+WINDOWS_ONLY = re.compile(r"^On (?:Microsoft )?Windows(?: systems| \d+)?,"
+                          r"|\b[Tt]his (?:bug|issue|attack|vulnerability) only affects (?:(?:Firefox|Thunderbird|Firefox and Thunderbird) (?:on|for) )?"
+                          r"Windows(?: operating systems)?\.")
+
+
+def windows_only(description):
+    """True when the description says the bug is in the Windows build only."""
+    return bool(WINDOWS_ONLY.search(str(description or "")))
+
+
 def state_entry(cve):
     """What the state keeps of an NVD record, None when it gives no product with a version range."""
     found = products(cve)
@@ -223,6 +235,8 @@ def state_entry(cve):
         **({"cvss": cvss_score(cve)} if cvss_score(cve) is not None else {}),
         "kev": bool(cve.get("cisaExploitAdd")),
         "desc": desc[:400],
+        # Read from the whole description: the sentence is often after what the state keeps of it.
+        **({"os": ["windows"]} if windows_only(desc) else {}),
         "refs": [r["url"] for r in cve.get("references", [])
                  if re.match(r"^https?://[^/\s]+\S*$", r.get("url", "")) and len(r["url"]) <= 500][:4],
         "products": {f"{v}:{p}": [list(r) for r in sorted(set(rs), key=lambda r: tuple(x or "" for x in r))]
@@ -571,6 +585,8 @@ def cve_list(product, cves):
             item["cvss"] = entry["cvss"]
         if entry.get("kev"):
             item["kev"] = True
+        if entry.get("os") or windows_only(entry.get("desc")):
+            item["os"] = ["windows"]
         tracker = {}
         for source, rel in sorted(((entry.get("ubuntu") or {}).get("sources") or {}).items()):
             if related(product, source):
