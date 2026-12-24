@@ -24,6 +24,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -33,6 +34,7 @@ import feed  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / "data" / "distro.json"
 UBUNTU_LIST = "https://ubuntu.com/security/cves.json"
+UBUNTU_CVE = "https://ubuntu.com/security/cves/{}.json"
 DEBIAN_API = "https://security-tracker.debian.org/tracker/data/json"
 UBUNTU_RELEASES = ["focal", "jammy", "noble", "questing", "resolute"]
 DEBIAN_RELEASES = ["bullseye", "bookworm", "trixie", "forky"]
@@ -173,16 +175,24 @@ def merge(state, cid, entry):
 
 
 def crawl_ubuntu(releases=UBUNTU_RELEASES, max_pages=None, today=None):
-    """The CVEs of the Ubuntu tracker (critical and high): open in a release, and released lately (the list is newest first)."""
+    """(CVEs, complete) of the Ubuntu tracker (critical and high): open in a release, and released lately (the list is newest first).
+
+    The list is slow and often answers 504: a page that fails ends the list of its release and kind, not the whole crawl, and
+    complete is False - the caller then keeps the old data beside what arrived (see update_ubuntu)."""
     cutoff = ((today or datetime.now(timezone.utc)) - timedelta(days=RELEASED_DAYS)).strftime("%Y-%m-%d")
-    cves = {}
+    cves, complete = {}, True
     for release in releases:
         for statuses, recent_only in ((("needed", "pending"), False), (("released",), True)):
             offset, pages = 0, 0
             while True:
                 url = (f"{UBUNTU_LIST}?limit=20&offset={offset}&version={release}&priority=critical&priority=high&"
                        + "&".join(f"status={s}" for s in statuses))
-                page = fetch(url)
+                try:
+                    page = fetch(url)
+                except FetchError as e:
+                    print(f"::warning::Ubuntu tracker: {release} {'/'.join(statuses)} from {offset}: {e}", file=sys.stderr)
+                    complete = False
+                    break
                 recs = page.get("cves", [])
                 for rec in recs:
                     if recent_only and str(rec.get("published", ""))[:10] < cutoff:
@@ -195,7 +205,65 @@ def crawl_ubuntu(releases=UBUNTU_RELEASES, max_pages=None, today=None):
                 older = recs and all(str(r.get("published", ""))[:10] < cutoff for r in recs)
                 if not recs or offset >= page.get("total_results", 0) or (recent_only and older) or (max_pages and pages >= max_pages):
                     break
-    return cves
+    return cves, complete
+
+
+def is_open(entry):
+    """Whether a release has not fixed a package of the CVE yet."""
+    return any(line[0] != "released" for lines in entry["packages"].values() for line in lines.values())
+
+
+def refresh_open(state, minutes=45, workers=6):
+    """Ask the tracker about every CVE that was open, one at a time (that answers in a second when the list does not): a fix
+    released since is what turns "no fix available" into "update available". The ones asked the longest ago first ("checked",
+    else never), the most urgent of them first (prioritise()), until the time is up: the tracker is too slow for all of them in
+    one run, so the next run goes on where this one ended. The record replaces the entry; a CVE with nothing left to report goes. Returns (asked, changed)."""
+    ids = sorted((cid for cid in prioritise(state) if is_open(state[cid])), key=lambda cid: state[cid].get("checked", ""))
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    deadline = time.monotonic() + minutes * 60
+
+    def one(cid):
+        if time.monotonic() > deadline:
+            return cid, None
+        try:
+            return cid, fetch(UBUNTU_CVE.format(cid), attempts=2, timeout=60)
+        except FetchError:
+            return cid, None
+
+    asked, changed = 0, 0
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for cid, rec in pool.map(one, ids):
+            if rec is None or rec.get("id") != cid:
+                continue
+            asked += 1
+            entry = ubuntu_record(rec)
+            old = state[cid]
+            if entry is None:
+                del state[cid]
+                changed += 1
+                continue
+            if old.get("cvss") and not entry.get("cvss"):
+                entry["cvss"] = old["cvss"]
+            entry["severity"] = worse(entry["severity"], old["severity"])
+            changed += entry != {k: v for k, v in old.items() if k != "checked"}
+            state[cid] = {**entry, "checked": today}
+    return asked, changed
+
+
+def update_ubuntu(state, max_pages=None, minutes=45):
+    """The new data of Ubuntu from the old one: what the lists say when all of them answered, else the old data with what did
+    arrive on top and the open CVEs asked one by one. An error when nothing at all arrived."""
+    crawled, complete = crawl_ubuntu(max_pages=max_pages)
+    if complete:
+        return crawled
+    merged = json.loads(json.dumps(state))
+    for cid, entry in crawled.items():
+        merge(merged, cid, entry)
+    asked, changed = refresh_open(merged, minutes)
+    print(f"Ubuntu tracker: the lists are incomplete, {len(crawled)} CVE(s) from them, {asked} open CVE(s) asked one by one, {changed} changed")
+    if not crawled and not asked:
+        print("::error::Ubuntu tracker: nothing arrived, the data stays as it was (fixes released since are reported as not available)", file=sys.stderr)
+    return merged
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -263,8 +331,7 @@ def prioritise(cves):
     """The CVE ids in the order they are given room: open ones first, the more severe, the newer."""
     def order(item):
         cid, e = item
-        is_open = any(line[0] != "released" for lines in e["packages"].values() for line in lines.values())
-        return (not is_open, -RANK[e["severity"]], -int(e.get("published", "").replace("-", "") or 0), cid)
+        return (not is_open(e), -RANK[e["severity"]], -int(e.get("published", "").replace("-", "") or 0), cid)
     return [cid for cid, _ in sorted(cves.items(), key=order)]
 
 
@@ -456,11 +523,8 @@ def main():
     state = load_state()
     if not args.offline:
         if not args.no_ubuntu:
-            try:
-                state["ubuntu"] = crawl_ubuntu(max_pages=args.max_pages)
-                print(f"{len(state['ubuntu'])} CVE(s) of the Ubuntu tracker")
-            except FetchError as e:
-                print(f"::warning::Ubuntu tracker: {e}; the data stays as it was", file=sys.stderr)
+            state["ubuntu"] = update_ubuntu(state.get("ubuntu", {}), max_pages=args.max_pages)
+            print(f"{len(state['ubuntu'])} CVE(s) of the Ubuntu tracker")
         if not args.no_debian:
             try:
                 data = json.loads(Path(args.import_debian).read_text()) if args.import_debian else fetch(DEBIAN_API, timeout=600)

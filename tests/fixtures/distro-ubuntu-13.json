@@ -1,12 +1,12 @@
 {
  "key": "org.distro-ubuntu-13",
  "context": {
-  "release": "jammy",
+  "release": "resolute",
   "os": "ubuntu"
  },
  "positive": [
   {
-   "Name": "apache2",
+   "Name": "ghostscript",
    "Version": "0.0.1",
    "Source": "dpkg",
    "Origin": "Ubuntu"
@@ -20,17 +20,17 @@
    "Origin": "Ubuntu"
   },
   {
-   "Name": "apache2",
+   "Name": "ghostscript",
    "Version": "0.0.1",
    "Source": "snap",
    "Origin": "Ubuntu"
   },
   {
-   "Name": "apache2",
+   "Name": "ghostscript",
    "Version": "0.0.1",
    "Source": "dpkg",
    "Origin": "Ubuntu",
-   "FixedCves": ",CVE-2026-137827,"
+   "FixedCves": ",CVE-2026-111497,"
   }
  ]
 }

@@ -37,6 +37,48 @@ class Ubuntu(unittest.TestCase):
         self.assertEqual({"foo": {"jammy": ["needed", ""], "noble": ["needed", ""]}, "bar": {"jammy": ["released", "1-1"]}}, state["CVE-1"]["packages"])
 
 
+class AnIncompleteList(unittest.TestCase):
+    """The list of the tracker answers 504 often: what was fixed since must still arrive (kernel 6.8.0-163 stayed "no fix")."""
+    OLD = {"CVE-1": {"severity": "critical", "published": "2026-11-30", "packages": {"linux": {"noble": ["pending", ""]}}},
+           "CVE-2": {"severity": "high", "published": "2026-10-01", "packages": {"foo": {"noble": ["released", "1-1"]}}}}
+
+    def run_with(self, answers):
+        def fake(url, attempts=4, timeout=180):
+            for part, answer in answers.items():
+                if part in url:
+                    return answer
+            raise d2f.FetchError("HTTP 504")
+        original, d2f.fetch = d2f.fetch, fake
+        try:
+            return d2f.update_ubuntu(self.OLD)
+        finally:
+            d2f.fetch = original
+
+    def test_the_open_cves_are_asked_one_by_one(self):
+        record = {"id": "CVE-1", "priority": "critical", "published": "2026-11-30T00:00:00",
+                  "packages": [package("linux", noble=("released", "6.8.0-163.163"))]}
+        new = self.run_with({"cves/CVE-1.json": record})
+        self.assertEqual(["released", "6.8.0-163.163"], new["CVE-1"]["packages"]["linux"]["noble"])
+        self.assertEqual(self.OLD["CVE-2"], new["CVE-2"], "what the lists did not bring is not lost")
+
+    def test_the_next_run_asks_the_ones_not_asked_yet_first(self):
+        asked = []
+
+        def fake(url, attempts=4, timeout=180):
+            asked.append(url.rsplit("/", 1)[1])
+            raise d2f.FetchError("HTTP 504")
+        state = {"CVE-1": {**self.OLD["CVE-1"], "checked": "2026-12-24"}, "CVE-3": {**self.OLD["CVE-1"], "severity": "high"}}
+        original, d2f.fetch = d2f.fetch, fake
+        try:
+            d2f.refresh_open(state, workers=1)
+        finally:
+            d2f.fetch = original
+        self.assertEqual(["CVE-3.json", "CVE-1.json"], asked)
+
+    def test_nothing_arrived_keeps_the_old_data(self):
+        self.assertEqual(self.OLD, self.run_with({}))
+
+
 class Debian(unittest.TestCase):
     DATA = {
         "foo": {"CVE-2026-5": {"releases": {"bookworm": {"status": "open", "urgency": "medium"}, "trixie": {"status": "resolved", "fixed_version": "1.0-2", "urgency": "high"},
