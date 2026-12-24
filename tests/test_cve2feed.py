@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import cve2feed  # noqa: E402
+import cves  # noqa: E402
 import feed  # noqa: E402
 
 
@@ -43,6 +44,37 @@ class Aliases(unittest.TestCase):
         # a product without `exact` keeps the name of its CPE
         self.assertTrue(feed.test(cve2feed.build_when("node.js", [("14.0.0", "14.21.3", None)], info, ["CVE-2000-1"], []),
                                   {"Name": "Node.js", "Version": "14.1.0", "Source": "registry"}))
+
+    def test_a_source_package_with_another_name_is_the_product(self):
+        # The tracker's apache2, python-pip and python-django were no source of http_server, pip and django: its verdict was dropped,
+        # so a fix of Ubuntu Pro read "no fix available yet" and a backported one was judged by the versions of the NVD.
+        for product, source in (("http_server", "apache2"), ("vlc_media_player", "vlc"), ("docker", "docker.io"), ("pip", "python-pip"),
+                                ("django", "python-django"), ("urllib3", "python-urllib3")):
+            self.assertTrue(cve2feed.related(product, source), f"{product} / {source}")
+        self.assertFalse(cve2feed.related("redis", "python-redis"))
+        cves = cve2feed.cve_list("pip", [("CVE-2000-1", {"severity": "medium", "ubuntu": {"sources": {
+            "python-pip": {"resolute": ["released", "25.1.1+dfsg-1ubuntu2+esm5"]}}}}, [(None, "26.2", None)])])
+        self.assertEqual({"python-pip": {"resolute": ["released", "25.1.1+dfsg-1ubuntu2+esm5"]}}, cves[0]["ubuntu"])
+
+    def test_another_vendors_program_of_the_same_name_is_not_in_the_rule(self):
+        # CVE-2023-44487 of akka:http_server (before 10.5.3) was a CVE of every Apache HTTP Server, on the CISA list of exploited ones.
+        def cve(vendor):
+            return {"severity": "high", "kev": False, "desc": "x", "refs": [], "products": {f"{vendor}:http_server": [[None, "10.5.3", None]]}}
+
+        rules, _, skipped = cve2feed.generate({"cves": {"CVE-2023-44487": cve("akka"), "CVE-2000-2": cve("apache")}})
+        self.assertEqual(["CVE-2000-2"], [c["id"] for r in rules.values() for c in r["cves"]])
+        self.assertTrue(any("akka:http_server" in reason for reason in skipped))
+        # a product whose name no alias claims for one vendor is unchanged
+        self.assertFalse(cve2feed.other_program("oracle:mysql"))
+
+    def test_the_desktop_runtime_of_windows_is_dotnet(self):
+        # "Microsoft Windows Desktop Runtime - 8.0.14 (x86)" is .NET under a name without ".NET": it had none of the CVEs of .NET 8.
+        info = {"names": [], "fixes": [], "unaffected": []}
+        when = cve2feed.build_when(".net", [("8.0.0", "8.0.34", None)], info, ["CVE-2000-1"], [])
+        runtime = {"Name": "Microsoft Windows Desktop Runtime - 8.0.14 (x86)", "Version": "8.0.14.34613", "Source": "registry"}
+        self.assertTrue(feed.test(when, runtime))
+        self.assertFalse(feed.test(when, {**runtime, "Name": "Microsoft Windows Desktop Runtime - 8.0.34 (x86)", "Version": "8.0.34.36622"}))
+        self.assertFalse(feed.test(when, {**runtime, "Name": "Microsoft Windows Application Compatibility Fix Database"}))
 
     def test_the_aliases_are_valid(self):
         for key, entry in cve2feed.load_aliases().items():
@@ -534,6 +566,30 @@ class GitServerVim(unittest.TestCase):
         self.assertEqual(["CVE-2022-0128", "CVE-2026-1"], sorted(found))
         # At the newest fix nothing is left.
         self.assertEqual({}, cves.affecting(rule["cves"], item("2:8.2.3995-1ubuntu2.40"), "jammy", "ubuntu"))
+
+
+class WindowsOnly(unittest.TestCase):
+    """CVE-2026-17545 (PHP reserved device names, "On Windows, ...") was a high finding of php8.5-* on Ubuntu."""
+
+    def test_the_words_of_the_nvd(self):
+        for text in ("On Windows, PHP's filesystem and stream APIs do not reject reserved device names",
+                     "On Windows systems, the logger run by the updater deletes a file",
+                     "A crash. *This bug only affects Firefox on Windows. Other operating systems are unaffected.*",
+                     "Note: this issue only affects Windows. Other operating systems are not affected."):
+            self.assertTrue(cve2feed.windows_only(text), text)
+        for text in ("This issue only affects Windows and macOS.", "On Windows and Linux, a heap overflow",
+                     "A buffer overflow in the parser, also reproducible on Windows.", "", None):
+            self.assertFalse(cve2feed.windows_only(text), text)
+
+    def test_it_is_no_hole_of_a_linux_package(self):
+        entry = {"severity": "high", "kev": False, "desc": "On Windows, PHP does not reject reserved device names."}
+        listed = cve2feed.cve_list("php", [("CVE-2026-17545", entry, [("8.5.0", "8.5.11", None)])])
+        self.assertEqual(["windows"], listed[0]["os"])
+        ubuntu = {"Name": "php8.5-curl", "Version": "8.5.4-0ubuntu1.9", "Source": "dpkg", "Origin": "Ubuntu", "SourcePackage": "php8.5"}
+        self.assertEqual({}, cves.affecting(listed, ubuntu, "resolute", "ubuntu"))
+        self.assertEqual({}, cves.affecting(listed, {"Name": "php", "Version": "8.5.4", "Source": "docker"}, None, "ubuntu"))
+        windows = {"Name": "PHP", "Version": "8.5.4", "Source": "registry"}
+        self.assertEqual(["CVE-2026-17545"], list(cves.affecting(listed, windows, None, "windows")))
 
 
 if __name__ == "__main__":

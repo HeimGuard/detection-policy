@@ -11,6 +11,8 @@ import feed
 STATUSES = ["no_fix", "no_source", "fix_via_pro", "update_available", "not_triaged"]  # the most urgent first
 UBUNTU_RELEASES = {"20.04": "focal", "22.04": "jammy", "24.04": "noble", "24.10": "oracular", "25.04": "plucky", "25.10": "questing", "26.04": "resolute"}
 DEBIAN_RELEASES = {"10": "buster", "11": "bullseye", "12": "bookworm", "13": "trixie", "14": "forky"}
+DEBIAN_ENDED = ("buster", "bullseye")  # LTS over: the Debian tracker has no line of them, which is no answer
+DEBIAN_LIKE = ("debian", "osmc", "raspbian")
 
 
 def release(os_item):
@@ -20,13 +22,13 @@ def release(os_item):
     version = str(os_item.get("Version") or "").strip()
     if codename:
         return codename
-    table = DEBIAN_RELEASES if str(os_item.get("Id") or "").lower() == "debian" else UBUNTU_RELEASES
+    table = DEBIAN_RELEASES if str(os_item.get("Id") or "").lower() in DEBIAN_LIKE else UBUNTU_RELEASES
     return table.get(version)
 
 
 def tracker_of(os_id):
     os_id = str(os_id or "").strip().lower()
-    return "debian" if os_id == "debian" else "ubuntu" if os_id in ("", "ubuntu") else None
+    return "debian" if os_id in DEBIAN_LIKE else "ubuntu" if os_id in ("", "ubuntu") else None
 
 
 def tracker_source(source):
@@ -37,6 +39,20 @@ def normal_arch(arch):
     """amd64 for x86_64, arm64 for aarch64: the names of dpkg, whatever `uname -m` says."""
     arch = str(arch or "").strip().lower()
     return {"x86_64": "amd64", "x64": "amd64", "aarch64": "arm64", "armv8l": "arm64"}.get(arch, arch)
+
+
+def runs_on_os(cve, item, os_id):
+    """False for a CVE of one system only ("os": ["windows"]) on a package of another; true when the package's system is not known."""
+    if not cve.get("os"):
+        return True
+    source = str(item.get("Source") or "").strip().lower()
+    if source in ("dpkg", "snap", "flatpak", "docker"):
+        platform = "linux"
+    elif source.startswith("registry") or source in ("appx", "winget", "msi") or str(os_id or "").lower() == "windows":
+        platform = "windows"
+    else:
+        platform = "linux" if str(os_id or "").strip() else None
+    return platform is None or platform in cve["os"]
 
 
 def upstream(version):
@@ -82,9 +98,12 @@ def _dpkg(cve, item, rel, os_id):
     origin = str(item.get("Origin") or "").strip().lower()
     source = tracker_source(item.get("SourcePackage") or item.get("Name") or "")
     tracker = tracker_of(os_id)
-    if origin in ("", "ubuntu", "debian") and rel is not None and tracker is not None:
+    distribution = origin in ("", "ubuntu", "debian")
+    ended = tracker == "debian" and rel in DEBIAN_ENDED
+    if distribution and rel is not None and tracker is not None:
         known = _tracker_lines(cve.get(tracker), source)
-        if known is not None:
+        # An ended release has no line although it has the package: the versions of the project decide below.
+        if known is not None and (rel in known or not ended):
             line = known.get(rel)
             if line is None:
                 return None
@@ -105,6 +124,10 @@ def _dpkg(cve, item, rel, os_id):
     fixed = _fixed_in(ranges, up, _loose)
     if candidate and feed.dpkg_compare(candidate, version) > 0 and not _in_ranges(ranges, upstream(candidate), _loose):
         return {"status": "update_available", "fixed": fixed}
+    # A security build of an ended release: the fix may be backported and no tracker says (the server has this for every release).
+    if distribution and ended and origin != "dpkg/status" and re.search(r"(?:ubuntu\d+\.\d|deb\d+u\d)", version, re.I):
+        offered = candidate and feed.dpkg_compare(candidate, version) > 0
+        return {"status": "update_available" if offered else "not_triaged", "fixed": fixed}
     return {"status": "no_source" if origin == "dpkg/status" else "no_fix", "fixed": fixed}
 
 
@@ -136,6 +159,8 @@ def affecting(cves, item, rel=None, os_id=None, arch=None):
             continue
         if arch and cve.get("arch") and normal_arch(arch) not in [normal_arch(a) for a in cve["arch"]]:
             continue  # a CVE of the cores of another CPU family
+        if not runs_on_os(cve, item, os_id):
+            continue  # a bug of the Windows build of the program
         if dpkg and re.match(r"(?:\d+:)?1snap\d+-", str(item.get("Version") or "").strip()):
             continue  # a package that only installs the snap holds no program
         result = _dpkg(cve, item, rel, os_id) if dpkg else _other(cve, item)
