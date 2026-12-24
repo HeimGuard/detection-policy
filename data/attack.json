@@ -1,5 +1,5 @@
 {
- "version": "20.1",
+ "version": "20.2",
  "techniques": {
   "T1001": {
    "name": "Data Obfuscation",
