@@ -78,6 +78,12 @@ def enrich(cves, nvd):
             entry.pop("cvss", None)
         if known.get("kev"):
             entry["kev"] = True
+        if known.get("os"):
+            entry["os"] = known["os"]
+        elif known.get("desc"):
+            import cve2feed
+            if cve2feed.windows_only(known["desc"]):
+                entry["os"] = ["windows"]
         out[cid] = entry
     return out
 # The kernels a CVE lists by the hundred (linux-aws-5.4, linux-azure-fde, ...): the generic and the usual flavours.
@@ -342,7 +348,8 @@ def _build(distro, cves, ids):
                 b["sources"].add(source)
                 b["cves"].setdefault(cid, {"id": cid, "severity": e["severity"], "ranges": [],
                                            **({"cvss": e["cvss"]} if e.get("cvss") else {}), **({"kev": True} if e.get("kev") else {}),
-                                           **({"arch": e["arch"]} if e.get("arch") else {}), distro: {}})[distro][source] = part
+                                           **({"arch": e["arch"]} if e.get("arch") else {}),
+                                           **({"os": e["os"]} if e.get("os") else {}), distro: {}})[distro][source] = part
     rules, fixtures = {}, {}
     label = distro.capitalize()
     for n, b in sorted(buckets.items()):
