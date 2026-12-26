@@ -174,21 +174,29 @@ def merge(state, cid, entry):
     old["packages"] = dict(sorted(old["packages"].items()))
 
 
-def crawl_ubuntu(releases=UBUNTU_RELEASES, max_pages=None, today=None):
+def crawl_ubuntu(releases=UBUNTU_RELEASES, max_pages=None, today=None, minutes=60):
     """(CVEs, complete) of the Ubuntu tracker (critical and high): open in a release, and released lately (the list is newest first).
 
     The list is slow and often answers 504: a page that fails ends the list of its release and kind, not the whole crawl, and
-    complete is False - the caller then keeps the old data beside what arrived (see update_ubuntu)."""
+    complete is False - the caller then keeps the old data beside what arrived (see update_ubuntu).
+
+    The crawl has `minutes` at most: on a day the tracker is slow it took longer than the job may run (150 minutes), the job was
+    cancelled and nothing was published. The newest releases go first, so what is cut off is the oldest ones."""
     cutoff = ((today or datetime.now(timezone.utc)) - timedelta(days=RELEASED_DAYS)).strftime("%Y-%m-%d")
     cves, complete = {}, True
-    for release in releases:
+    deadline = time.monotonic() + minutes * 60
+    for release in reversed(releases):
         for statuses, recent_only in ((("needed", "pending"), False), (("released",), True)):
             offset, pages = 0, 0
             while True:
+                if time.monotonic() >= deadline:
+                    print(f"::warning::Ubuntu tracker: {release} {'/'.join(statuses)} from {offset}: out of time", file=sys.stderr)
+                    complete = False
+                    break
                 url = (f"{UBUNTU_LIST}?limit=20&offset={offset}&version={release}&priority=critical&priority=high&"
                        + "&".join(f"status={s}" for s in statuses))
                 try:
-                    page = fetch(url)
+                    page = fetch(url, attempts=3, timeout=90)
                 except FetchError as e:
                     print(f"::warning::Ubuntu tracker: {release} {'/'.join(statuses)} from {offset}: {e}", file=sys.stderr)
                     complete = False

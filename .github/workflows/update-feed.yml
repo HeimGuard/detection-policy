@@ -134,6 +134,10 @@ jobs:
           for patch in "$RUNNER_TEMP"/patches/*.patch; do
             if [ -s "$patch" ]; then git apply --index "$patch" && echo "applied $(basename "$patch")"; fi
           done
+      # The tracker rules leave out what the NVD rules judge (covered() of distro2feed.py). When the distro job failed, its rules are
+      # the ones of main and repeat new CVEs of the cve job, which feed.py check refuses: nothing was published then.
+      - name: Regenerate the tracker rules on top of the others
+        run: python scripts/distro2feed.py --offline
       - name: Build manifest and validate
         run: |
           python scripts/feed.py build

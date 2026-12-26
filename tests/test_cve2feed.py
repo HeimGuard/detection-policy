@@ -3,6 +3,7 @@ import json
 import re
 import sys
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -240,6 +241,25 @@ class Debian(unittest.TestCase):
         self.assertEqual({"libfoo": {"bookworm": ["released", "1.0-2+deb12u1"], "bullseye": ["not-affected", ""], "buster": ["ignored", ""],
                                      "forky": ["needs-triage", ""], "trixie": ["needed", ""]}}, cves[0]["debian"])
         self.assertEqual([], feed.rule_errors(next(iter(rules.values())), False))
+
+
+class UbuntuOrder(unittest.TestCase):
+    def test_the_most_overdue_is_asked_first(self):
+        def day(ago):
+            return (datetime.now(timezone.utc).date() - timedelta(days=ago)).isoformat()
+
+        def entry(ago, status):
+            sources = {"foo": {"noble": [status, ""]}}
+            return {"products": {"a:foo": []}, "ubuntu": {"checked": day(ago), "sources": sources, "relation": cve2feed.UBUNTU_RELATION}}
+        state = {"cves": {"CVE-settled": entry(40, "not-affected"), "CVE-open": entry(10, "needs-triage"),
+                          "CVE-fresh": entry(1, "needs-triage"), "CVE-new": {"products": {"a:foo": []}}}}
+        asked = []
+        original, cve2feed.ubuntu_lookup = cve2feed.ubuntu_lookup, lambda cid, found: asked.append(cid)
+        try:
+            cve2feed.refresh_ubuntu(state, 10, workers=1)
+        finally:
+            cve2feed.ubuntu_lookup = original
+        self.assertEqual(["CVE-new", "CVE-open", "CVE-settled"], asked)
 
 
 class Overrides(unittest.TestCase):

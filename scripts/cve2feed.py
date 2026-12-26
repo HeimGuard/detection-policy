@@ -931,24 +931,31 @@ def ingest(state, records, limit=None):
 def refresh_ubuntu(state, limit, workers=8):
     """Ask the Ubuntu tracker about the CVEs it was not asked about for 2 days (14 when everything is settled).
 
+    More are due than one run asks, so the most overdue for its interval goes first: by the date alone the settled ones asked
+    five weeks ago went before an open one asked a few days ago, and "needs-triage" stayed for weeks after Ubuntu had said
+    "not affected" (a finding of openexr, mbedtls and onnx that was not real).
+
     The tracker answers in under a second for what it knows and in 20 seconds or not at all for much of the rest,
     so several CVEs are asked at once; one it does not answer stays as it was (unknown) until the next run."""
     today = datetime.now(timezone.utc).date()
-    due = []
-    for cid, entry in sorted(state["cves"].items(), key=lambda c: (c[1].get("ubuntu", {}).get("checked", ""), c[0])):
+    due = []  # (how many intervals since it was asked, CVE); one never asked is before all
+    for cid, entry in state["cves"].items():
         ubuntu = entry.get("ubuntu")
         if ubuntu and not ubuntu["sources"] and any(
                 (ubuntu.get("relation", 1) < 2 and re.search(r"\d", p)) or (ubuntu.get("relation", 1) < UBUNTU_RELATION
                 and alias_of(p.split(":", 1)[1]).get("sources")) for p in entry["products"]):
             ubuntu = None  # answered with no source of the product while names with a digit (grub2) or the "sources" of the aliases were not matched
+        overdue = float("inf")
         if ubuntu:
             age = (today - datetime.strptime(ubuntu["checked"], "%Y-%m-%d").date()).days
             settled = all(status in ("released", "not-affected", "ignored") for rel in ubuntu["sources"].values()
                           for status, _ in rel.values())
-            if age < (14 if settled else 2):
+            interval = 14 if settled else 2
+            if age < interval:
                 continue
-        due.append(cid)
-    due = due[:limit]
+            overdue = age / interval
+        due.append((-overdue, cid))
+    due = [cid for _, cid in sorted(due)[:limit]]
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for done, (cid, found) in enumerate(pool.map(lambda cid: (cid, ubuntu_lookup(cid, state["cves"][cid]["products"])), due), 1):
             if found is not None:
