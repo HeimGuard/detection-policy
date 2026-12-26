@@ -75,6 +75,21 @@ class AnIncompleteList(unittest.TestCase):
             d2f.fetch = original
         self.assertEqual(["CVE-3.json", "CVE-1.json"], asked)
 
+    def test_the_lists_stop_when_the_time_is_up(self):
+        asked = []
+
+        def fake(url, attempts=4, timeout=180):
+            asked.append(url)
+            return {"cves": [], "total_results": 0}
+        original, d2f.fetch = d2f.fetch, fake
+        try:
+            self.assertEqual(({}, False), d2f.crawl_ubuntu(minutes=0))
+            self.assertEqual([], asked)
+            self.assertEqual(({}, True), d2f.crawl_ubuntu())
+        finally:
+            d2f.fetch = original
+        self.assertIn("version=resolute", asked[0], "the newest release is asked first")
+
     def test_nothing_arrived_keeps_the_old_data(self):
         self.assertEqual(self.OLD, self.run_with({}))
 

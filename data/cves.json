@@ -156520,8 +156520,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-10",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "openssh": {
       "bionic": [
@@ -209373,8 +209373,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-10",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "git": {
       "artful": [
@@ -391598,8 +391598,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-15",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "git": {
       "bionic": [
@@ -419692,8 +419692,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "pcre2": {
       "bionic": [
@@ -495090,8 +495090,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-16",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "nodejs": {
       "bionic": [
@@ -534603,8 +534603,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-23",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "python2.7": {
       "bionic": [
@@ -536916,8 +536916,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "python2.7": {
       "bionic": [
@@ -537127,8 +537127,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "python2.7": {
       "bionic": [
@@ -558074,8 +558074,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-21",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "expat": {
       "bionic": [
@@ -558163,8 +558163,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-16",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "nodejs": {
       "bionic": [
@@ -558555,8 +558555,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "avahi": {
       "bionic": [
@@ -570353,8 +570353,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "python2.7": {
       "bionic": [
@@ -570404,12 +570404,12 @@
      },
      "python3.12": {
       "noble": [
-       "needs-triage",
-       ""
+       "released",
+       "3.12.3-1ubuntu0.19"
       ],
       "upstream": [
-       "needs-triage",
-       ""
+       "released",
+       "3.12.14"
       ]
      },
      "python3.13": {
@@ -589844,8 +589844,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-16",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "unbound": {
       "bionic": [
@@ -592268,8 +592268,8 @@
    ],
    "severity": "critical",
    "ubuntu": {
-    "checked": "2026-12-16",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "brotli": {
       "bionic": [
@@ -592297,8 +592297,8 @@
        "1.2.0-4ubuntu0.1"
       ],
       "upstream": [
-       "needs-triage",
-       ""
+       "released",
+       "1.2.1"
       ],
       "xenial": [
        "released",
@@ -610610,8 +610610,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "libxml2": {
       "bionic": [
@@ -623784,8 +623784,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-23",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "7zip": {
       "jammy": [
@@ -629093,8 +629093,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-23",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "unbound": {
       "bionic": [
@@ -640128,7 +640128,7 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-26",
     "relation": 3,
     "sources": {
      "python-pip": {
@@ -640407,8 +640407,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-23",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "unbound": {
       "bionic": [
@@ -642753,8 +642753,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-23",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "unbound": {
       "bionic": [
@@ -642834,8 +642834,8 @@
    ],
    "severity": "low",
    "ubuntu": {
-    "checked": "2026-12-23",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "unbound": {
       "bionic": [
@@ -642915,8 +642915,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-23",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "unbound": {
       "bionic": [
@@ -644290,8 +644290,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-23",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "unbound": {
       "bionic": [
@@ -662236,8 +662236,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "7zip": {
       "jammy": [
@@ -662928,8 +662928,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "freerdp": {
       "bionic": [
@@ -663099,8 +663099,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "freerdp": {
       "bionic": [
@@ -663200,8 +663200,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "freerdp": {
       "bionic": [
@@ -663301,8 +663301,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "freerdp": {
       "bionic": [
@@ -663403,8 +663403,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "freerdp": {
       "bionic": [
@@ -663530,8 +663530,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "freerdp": {
       "bionic": [
@@ -665137,8 +665137,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "unbound": {
       "bionic": [
@@ -678699,8 +678699,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -678779,8 +678779,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -678859,8 +678859,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -678939,8 +678939,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -679019,8 +679019,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -679099,8 +679099,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -679179,8 +679179,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -679259,8 +679259,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -679339,8 +679339,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -679419,8 +679419,8 @@
    ],
    "severity": "low",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -679499,8 +679499,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -679579,8 +679579,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -679659,8 +679659,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-21",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -679739,8 +679739,8 @@
    ],
    "severity": "low",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -679819,8 +679819,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-21",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -679899,8 +679899,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-21",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -679979,8 +679979,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -680059,8 +680059,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -680139,8 +680139,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -680219,8 +680219,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-21",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -680299,8 +680299,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-21",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -680379,8 +680379,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -680459,8 +680459,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -680539,8 +680539,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -680619,8 +680619,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-21",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -680699,8 +680699,8 @@
    ],
    "severity": "low",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -680779,8 +680779,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -680859,8 +680859,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-21",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "ffmpeg": {
       "bionic": [
@@ -699450,8 +699450,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-21",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "nodejs": {
       "bionic": [
@@ -699540,8 +699540,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "nodejs": {
       "bionic": [
@@ -699631,8 +699631,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "nodejs": {
       "bionic": [
@@ -699731,8 +699731,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "nodejs": {
       "bionic": [
@@ -699831,8 +699831,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "nodejs": {
       "bionic": [
@@ -699931,8 +699931,8 @@
    ],
    "severity": "low",
    "ubuntu": {
-    "checked": "2026-12-21",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "nodejs": {
       "bionic": [
@@ -700031,8 +700031,8 @@
    ],
    "severity": "low",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "nodejs": {
       "bionic": [
@@ -700131,8 +700131,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "nodejs": {
       "bionic": [
@@ -704508,8 +704508,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "mbedtls": {
       "bionic": [
@@ -704521,11 +704521,11 @@
        ""
       ],
       "jammy": [
-       "needs-triage",
+       "not-affected",
        ""
       ],
       "noble": [
-       "needs-triage",
+       "not-affected",
        ""
       ],
       "questing": [
@@ -704533,7 +704533,7 @@
        ""
       ],
       "resolute": [
-       "needs-triage",
+       "not-affected",
        ""
       ],
       "stonking": [
@@ -704541,8 +704541,8 @@
        ""
       ],
       "upstream": [
-       "needs-triage",
-       ""
+       "released",
+       "3.6.6"
       ],
       "xenial": [
        "needs-triage",
@@ -704589,24 +704589,24 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "mbedtls": {
       "bionic": [
-       "needs-triage",
+       "not-affected",
        ""
       ],
       "focal": [
-       "needs-triage",
+       "not-affected",
        ""
       ],
       "jammy": [
-       "needs-triage",
+       "not-affected",
        ""
       ],
       "noble": [
-       "needs-triage",
+       "not-affected",
        ""
       ],
       "questing": [
@@ -704614,19 +704614,19 @@
        ""
       ],
       "resolute": [
-       "needs-triage",
-       ""
+       "released",
+       "3.6.5-0.1ubuntu2+esm1"
       ],
       "stonking": [
-       "needs-triage",
+       "not-affected",
        ""
       ],
       "upstream": [
-       "needs-triage",
-       ""
+       "released",
+       "3.6.6"
       ],
       "xenial": [
-       "needs-triage",
+       "not-affected",
        ""
       ]
      }
@@ -704678,8 +704678,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-21",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "mbedtls": {
       "bionic": [
@@ -726040,8 +726040,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "openexr": {
       "bionic": [
@@ -726283,8 +726283,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "onnx": {
       "jammy": [
@@ -726300,7 +726300,7 @@
        ""
       ],
       "resolute": [
-       "needed",
+       "not-affected",
        ""
       ],
       "stonking": [
@@ -728063,8 +728063,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "openexr": {
       "bionic": [
@@ -728801,8 +728801,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "mbedtls": {
       "bionic": [
@@ -728883,8 +728883,8 @@
    ],
    "severity": "critical",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "mbedtls": {
       "bionic": [
@@ -728969,8 +728969,8 @@
    ],
    "severity": "critical",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "mbedtls": {
       "bionic": [
@@ -728982,11 +728982,11 @@
        ""
       ],
       "jammy": [
-       "needs-triage",
+       "not-affected",
        ""
       ],
       "noble": [
-       "needs-triage",
+       "not-affected",
        ""
       ],
       "questing": [
@@ -728994,16 +728994,16 @@
        ""
       ],
       "resolute": [
-       "needs-triage",
-       ""
+       "released",
+       "3.6.5-0.1ubuntu2+esm1"
       ],
       "stonking": [
        "needs-triage",
        ""
       ],
       "upstream": [
-       "needs-triage",
-       ""
+       "released",
+       "3.6.6"
       ],
       "xenial": [
        "needs-triage",
@@ -729051,8 +729051,8 @@
    ],
    "severity": "critical",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "mbedtls": {
       "bionic": [
@@ -731594,8 +731594,8 @@
    ],
    "severity": "low",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "unbound": {
       "bionic": [
@@ -750926,8 +750926,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "symfony": {
       "bionic": [
@@ -751295,8 +751295,8 @@
    ],
    "severity": "low",
    "ubuntu": {
-    "checked": "2026-12-23",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "expat": {
       "bionic": [
@@ -752030,24 +752030,24 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "openexr": {
       "bionic": [
-       "needs-triage",
+       "not-affected",
        ""
       ],
       "focal": [
-       "needs-triage",
+       "not-affected",
        ""
       ],
       "jammy": [
-       "needs-triage",
+       "not-affected",
        ""
       ],
       "noble": [
-       "needs-triage",
+       "not-affected",
        ""
       ],
       "questing": [
@@ -752055,11 +752055,11 @@
        ""
       ],
       "resolute": [
-       "needs-triage",
+       "not-affected",
        ""
       ],
       "stonking": [
-       "needs-triage",
+       "needed",
        ""
       ],
       "upstream": [
@@ -752067,7 +752067,7 @@
        ""
       ],
       "xenial": [
-       "needs-triage",
+       "not-affected",
        ""
       ]
      }
@@ -758893,8 +758893,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "7zip": {
       "jammy": [
@@ -758964,8 +758964,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "7zip": {
       "jammy": [
@@ -759033,8 +759033,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "7zip": {
       "jammy": [
@@ -759103,8 +759103,8 @@
    ],
    "severity": "low",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "7zip": {
       "jammy": [
@@ -759173,8 +759173,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "7zip": {
       "jammy": [
@@ -759243,8 +759243,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "7zip": {
       "jammy": [
@@ -759313,8 +759313,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "7zip": {
       "jammy": [
@@ -759382,8 +759382,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "7zip": {
       "jammy": [
@@ -760644,8 +760644,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "nodejs": {
       "bionic": [
@@ -761658,8 +761658,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "nodejs": {
       "bionic": [
@@ -762279,8 +762279,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-11-17",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "libde265": {
       "bionic": [
@@ -762387,8 +762387,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-11-17",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "libde265": {
       "bionic": [
@@ -763568,8 +763568,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "unbound": {
       "bionic": [
@@ -774066,8 +774066,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "dhcpcd": {
       "noble": [
@@ -774133,8 +774133,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "dhcpcd": {
       "noble": [
@@ -774218,8 +774218,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "dhcpcd": {
       "noble": [
@@ -774231,7 +774231,7 @@
        ""
       ],
       "resolute": [
-       "needs-triage",
+       "needed",
        ""
       ],
       "stonking": [
@@ -774279,8 +774279,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "dhcpcd": {
       "noble": [
@@ -776963,8 +776963,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "nodejs": {
       "bionic": [
@@ -777054,8 +777054,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "nodejs": {
       "bionic": [
@@ -780167,8 +780167,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-20",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "nodejs": {
       "bionic": [
@@ -780588,8 +780588,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "nmap": {
       "bionic": [
@@ -781033,8 +781033,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "gimp": {
       "bionic": [
@@ -781116,8 +781116,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "gimp": {
       "bionic": [
@@ -784778,8 +784778,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-11-19",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "python2.7": {
       "bionic": [
@@ -830718,7 +830718,7 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-26",
     "relation": 3,
     "sources": {
      "python-pip": {
@@ -835269,8 +835269,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-23",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "gimp": {
       "bionic": [
@@ -835354,8 +835354,8 @@
    ],
    "severity": "high",
    "ubuntu": {
-    "checked": "2026-12-23",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "gimp": {
       "bionic": [
@@ -846833,8 +846833,8 @@
    ],
    "severity": "medium",
    "ubuntu": {
-    "checked": "2026-12-21",
-    "relation": 2,
+    "checked": "2026-12-26",
+    "relation": 3,
     "sources": {
      "unbound": {
       "bionic": [
