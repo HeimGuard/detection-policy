@@ -1,7 +1,7 @@
 {
  "key": "org.distro-ubuntu-28",
  "context": {
-  "release": "jammy",
+  "release": "focal",
   "os": "ubuntu"
  },
  "positive": [
