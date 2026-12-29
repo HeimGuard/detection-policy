@@ -1,5 +1,5 @@
 {
-  "version": "2026.12.12",
+  "version": "2026.12.13",
   "files": {
     "parsers/linux/org.linux-passwd-password-changed.json": "517dbd5d01da1db5c0b598039ac66d4ab112a21846515e8a9dc6e6ae7ec800b5",
     "parsers/linux/org.linux-sshd-accepted.json": "cea4e1f7b7812f126a73e6cd51ef3a4fe7264363186bd6d8eb47ae41ece09755",
@@ -2786,7 +2786,7 @@
     "rules/linux/org.distro-debian-17.json": "d08774060436121d55c6fe0ad6da0168f8a9194bc3b3ef6aa710897b29d3f9d5",
     "rules/linux/org.distro-debian-18.json": "9aad378e8a33253e5aeaef555554407187ace27fe3e1357a5436eefdde0f0e9d",
     "rules/linux/org.distro-debian-19.json": "bf53ae2751e424d371ecdba865d284e537e8391b8be473347a898bd8dbce7882",
-    "rules/linux/org.distro-debian-20.json": "3ab4c095b4bc02be1c72f1d92c13a52271671cdd14e492f2397d8ff0fe042e0f",
+    "rules/linux/org.distro-debian-20.json": "40f7d8292e8ac56d67bfd80a192e69059a65e7c8b99d616ab45ff57e01a72c1a",
     "rules/linux/org.distro-debian-21.json": "f43c0f6f65a0b71a1cac31f821b3b0e2465f9eff3ab5380bd664549c98d24df7",
     "rules/linux/org.distro-debian-22.json": "7cde384679a9a8b3de92ac94ee132d742e73c617dd6e7e46c6106278fc050dd2",
     "rules/linux/org.distro-debian-23.json": "65e81172ece1d2b65e4f83c2b7906a763ddac6afb6bd62857651328daec95175",
@@ -2802,7 +2802,7 @@
     "rules/linux/org.distro-debian-kernel-forky.json": "f4880ddf5f21c6a4b08cdc6b961f34b0307f201a9f516c06c2f6f6990cd7d239",
     "rules/linux/org.distro-debian-kernel-trixie.json": "2050f8d0da7f87877e5946958ff8defdc7e21da65c674a704f029647e81d78f3",
     "rules/linux/org.distro-ubuntu-01.json": "b268c5354115b34d62850edc7b534044ed9176315011b9471c8bc372e25fdd52",
-    "rules/linux/org.distro-ubuntu-03.json": "ba6961c5724cdbac7550b147cffc41313a427aed993a91ce786c46fab8887a13",
+    "rules/linux/org.distro-ubuntu-03.json": "a51cb67eb1b37b7dbc4f22b07ec89471e154e7e903da82b82eca9895e5085850",
     "rules/linux/org.distro-ubuntu-07.json": "bc8f1ecb552ae36493508a4949ca6fa1cc2326a4cac67a5181181ee7eb297d8b",
     "rules/linux/org.distro-ubuntu-08.json": "59985b18eb729956baef8f4ec2fe97acd55383358273428cdb2d959c7ac3466e",
     "rules/linux/org.distro-ubuntu-09.json": "a87eedde7226a62c9bc5f75c00d60b24cbfc987736cec493511ecbf08dc3d953",
@@ -2813,7 +2813,7 @@
     "rules/linux/org.distro-ubuntu-15.json": "5da04a18772e595554052efb94a20e461ea14223061452367861f756d3af5962",
     "rules/linux/org.distro-ubuntu-16.json": "8756e2615dc06a5988d761afd7962d7e3889e0b1efd9a90d1e8066de72b908ce",
     "rules/linux/org.distro-ubuntu-18.json": "54a1455787fb9d5112ab4d087de980ddfb27003c61c203bcaf1abfb3497f1971",
-    "rules/linux/org.distro-ubuntu-20.json": "4577fdea2c03174821f1acc7ff3460440e2775a543f018cde7a1281b594a5881",
+    "rules/linux/org.distro-ubuntu-20.json": "4c3fc148f553af5c6b0313de106e7d80a3812366f72420d77d7fdb43e78ec592",
     "rules/linux/org.distro-ubuntu-21.json": "31caf9fe9e08da3ed5e39884603057ac6b9ca6a57d0912998052ddc067ece67d",
     "rules/linux/org.distro-ubuntu-23.json": "79addfa259c825d5523d09e3bad65a229f3d36c144a12b99d792beb6ed8a6d16",
     "rules/linux/org.distro-ubuntu-24.json": "45f7bba78c593fb2f0b735846366cf9d42d7e101d901f5cdef9e13d4bd3a86c5",

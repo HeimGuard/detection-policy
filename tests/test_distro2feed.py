@@ -243,6 +243,28 @@ class Rules(unittest.TestCase):
         self.assertEqual({"org.distro-ubuntu-kernel-noble", "org.distro-ubuntu-kernel-jammy", f"org.distro-ubuntu-{d2f.bucket('openssl')}"}, set(fixtures))
 
 
+class PackagesWithoutTheProgram(unittest.TestCase):
+    """qemu-guest-agent, ubuntu-virt and ubuntu-helper-virt-hwe were reported a hole of the virtio-gpu device of the emulator."""
+    LINES = {"qemu": {"resolute": ["needed", ""]}, "qemu-hwe": {"resolute": ["needed", ""]}}
+
+    def reported(self, name, source, nvd=None):
+        cves_ = d2f.enrich({"CVE-2026-3886": {"severity": "high", "published": "2026-07-09", "packages": self.LINES}}, nvd or {})
+        rules, _ = d2f.build("ubuntu", cves_)
+        item = {"Name": name, "SourcePackage": source, "Version": "1:10.2.1+ds-1ubuntu3.4", "Source": "dpkg", "Origin": "Ubuntu"}
+        return any(feed.test(r["select"], item) and cves.affecting(r["cves"], item, "resolute", "ubuntu") for r in rules.values())
+
+    def test_the_emulator_is_reported(self):
+        self.assertTrue(self.reported("qemu-system-x86", "qemu"))
+
+    def test_a_package_without_qemu_is_not(self):
+        for name, source in (("qemu-guest-agent", "qemu"), ("ubuntu-virt", "qemu"), ("ubuntu-helper-virt-hwe", "qemu-hwe")):
+            self.assertFalse(self.reported(name, source), name)
+
+    def test_the_guest_agent_has_the_cves_of_the_guest_agent(self):
+        nvd = {"CVE-2026-3886": {"desc": "A flaw in the QEMU Guest Agent (qemu-ga) lets a user of the guest gain privileges."}}
+        self.assertTrue(self.reported("qemu-guest-agent", "qemu", nvd))
+
+
 class Evaluator(unittest.TestCase):
     """scripts/cves.py is the twin of SecurityCves.php (checked against it on 600 random cases when it was written)."""
 

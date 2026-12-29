@@ -80,6 +80,8 @@ def enrich(cves, nvd):
             entry.pop("cvss", None)
         if known.get("kev"):
             entry["kev"] = True
+        if GUEST_AGENT.search(str(known.get("desc") or "")):
+            entry["guest_agent"] = True
         if known.get("os"):
             entry["os"] = known["os"]
         elif known.get("desc"):
@@ -100,6 +102,15 @@ ARM_CORES = re.compile(r"\b(?:Cortex-[AXR]\d|Neoverse[ -]|C1-(?:Ultra|Premium|Pr
 def arch_of(description):
     """['arm64'] for a CVE of Arm cores, None for the rest (it is not a word that it affects every architecture)."""
     return ["arm64"] if ARM_CORES.search(str(description or "")) else None
+
+
+# Packages built from the source of QEMU that hold none of it: a meta package (documentation only) and the apt hooks of Ubuntu.
+# A device with them and no QEMU was reported the holes of the emulator.
+QEMU_SOURCES = {"qemu", "qemu-hwe"}
+QEMU_NO_PROGRAM = "ubuntu-virt|ubuntu-helper-virt(-hwe)?"
+# The guest agent (qemu-ga) is a program of its own that runs inside a virtual machine, it emulates no device: the CVEs of the
+# emulator are not holes of it. A rule with a CVE the NVD says is about the agent keeps it.
+GUEST_AGENT = re.compile(r"\bguest[ -]agent\b|\bqemu-ga\b", re.I)
 
 
 class FetchError(Exception):
@@ -417,10 +428,11 @@ def _build(distro, cves, ids):
             # so only the rule of its release finds anything).
             parts = {f"kernel-{release}": {release: line} for release, line in lines.items()} if bucket(source) == "kernel" else {bucket(source): lines}
             for n, part in parts.items():
-                b = buckets.setdefault(n, {"sources": set(), "cves": {}})
+                b = buckets.setdefault(n, {"sources": set(), "cves": {}, "guest_agent": False})
                 if cid not in b["cves"] and len(b["cves"]) >= MAX_CVES:
                     continue
                 b["sources"].add(source)
+                b["guest_agent"] |= source in QEMU_SOURCES and bool(e.get("guest_agent"))
                 b["cves"].setdefault(cid, {"id": cid, "severity": e["severity"], "ranges": [],
                                            **({"cvss": e["cvss"]} if e.get("cvss") else {}), **({"kev": True} if e.get("kev") else {}),
                                            **({"arch": e["arch"]} if e.get("arch") else {}),
@@ -435,6 +447,9 @@ def _build(distro, cves, ids):
             {"any": [{"field": "SourcePackage", "op": "in", "value": names},
                      {"all": [{"field": "SourcePackage", "op": "empty"}, {"field": "Name", "op": "in", "value": names}]}]},
         ]}
+        if b["sources"] & QEMU_SOURCES:
+            other = QEMU_NO_PROGRAM + ("" if b["guest_agent"] else "|qemu-guest-agent")
+            select["all"].append({"not": {"field": "Name", "op": "matches", "value": f"^({other})$"}})
         cve_list = [{**c, distro: group(c[distro])} for _, c in sorted(b["cves"].items())]  # by id, as the files always were
         rule = {
             "key": key,
