@@ -588,6 +588,23 @@ class GitServerVim(unittest.TestCase):
         self.assertEqual({}, cves.affecting(rule["cves"], item("2:8.2.3995-1ubuntu2.40"), "jammy", "ubuntu"))
 
 
+class TooManyConditions(unittest.TestCase):
+    """28 CVEs of FreeRDP with 8 version ranges were more than 64 conditions, and the whole rule was left out: none of them was found."""
+
+    def test_overlapping_ranges_are_one(self):
+        self.assertEqual([(None, "3.33.1", None)], cve2feed.merge_ranges([[(None, "3.33.1", None)], [("2.0.0", "3.32.0", None)]]))
+        self.assertEqual([("1.0", "3.0", None)], cve2feed.merge_ranges([[("2.0", "3.0", None)], [("1.0", "2.0", None)]]))
+        self.assertEqual([("1.0", None, "2.0"), ("2.1", "2.2", None)], cve2feed.merge_ranges([[("2.1", "2.2", None)], [("1.0", None, "2.0")]]))
+
+    def test_the_rule_is_made_with_every_cve(self):
+        state = {"cves": {f"CVE-2026-{1000 + i}": cve(products={"freerdp:freerdp": [[f"{i % 8 + 1}.0", f"{i % 8 + 1}.5", None], [None, "10.0", None]]})
+                          for i in range(28)}}
+        rules, _, skipped = cve2feed.generate(state)
+        self.assertEqual(28, sum(len(r["cves"]) for r in rules.values()), skipped)
+        for rule in rules.values():
+            self.assertEqual([], feed.rule_errors(rule, False))
+
+
 class WindowsOnly(unittest.TestCase):
     """CVE-2026-17545 (PHP reserved device names, "On Windows, ...") was a high finding of php8.5-* on Ubuntu."""
 
