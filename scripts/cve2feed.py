@@ -626,6 +626,25 @@ def union_ranges(range_lists):
     return sorted((r for _, r in best.values()), key=lambda r: tuple(x or "" for x in r))[:8]
 
 
+def merge_ranges(range_lists):
+    """The same versions as all the lists together, with ranges that overlap or touch written as one."""
+    def start_key(rng):
+        return (rng[0] is not None, feed.version_tuple(rng[0]) if rng[0] else ())
+
+    def end_key(rng):
+        return (feed.version_tuple(rng[1] or rng[2]), bool(rng[2]))
+
+    merged = []
+    for rng in sorted((tuple(r) for ranges in range_lists for r in ranges), key=start_key):
+        last = merged[-1] if merged else None
+        if last and (rng[0] is None or feed.version_tuple(rng[0]) <= end_key(last)[0]):
+            if end_key(rng) > end_key(last):
+                merged[-1] = (last[0], rng[1], rng[2])
+        else:
+            merged.append(rng)
+    return merged
+
+
 def fixed_text(ranges):
     """'fixed in 6.9.13.57 / 7.1.2.32' of the ends of the ranges of one CVE."""
     ends = [f"fixed in {e}" if e else f"up to {i}" for _, e, i in ranges]
@@ -841,11 +860,18 @@ def generate(state):
             fixes = sorted(info["fixes"], key=lambda f: (RELEASES.index(f[3]) if f[3] in RELEASES else len(RELEASES), f[2]), reverse=True)
             shown = list(dict.fromkeys((f[1], f[2]) for f in fixes))
             fixes = [next(f for f in fixes if (f[1], f[2]) == s) for s in shown]
-            while True:  # too many conditions: drop the fixes of the oldest releases
-                rule = build_rule(product, ranges, info, cves, fixes)
-                if not feed.rule_errors(rule, False) or not fixes:
+            # Too many conditions: drop the fixes of the oldest releases. A rule that still does not fit is not left out (its CVEs
+            # would be in no rule at all): the same versions are written as fewer ranges and it is tried again.
+            every_fix = fixes
+            for ranges in (ranges, merge_ranges([r for _, _, r in cves])):
+                fixes = every_fix
+                while True:
+                    rule = build_rule(product, ranges, info, cves, fixes)
+                    if not feed.rule_errors(rule, False) or not fixes:
+                        break
+                    fixes = fixes[:-1]
+                if not feed.rule_errors(rule, False):
                     break
-                fixes = fixes[:-1]
             if feed.rule_errors(rule, False):
                 skipped.append(f"{rule['key']}: {'; '.join(feed.rule_errors(rule, False))}")
                 continue
