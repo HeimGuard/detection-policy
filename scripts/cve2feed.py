@@ -216,7 +216,8 @@ def cvss_score(cve):
 # Firefox on Windows. ..."): the versions are the same on every system, so without this a Linux package was reported for it.
 WINDOWS_ONLY = re.compile(r"^On (?:Microsoft )?Windows(?: systems| \d+)?,"
                           r"|\b[Tt]his (?:bug|issue|attack|vulnerability) only affects (?:(?:Firefox|Thunderbird|Firefox and Thunderbird) (?:on|for) )?"
-                          r"Windows(?: operating systems)?\.")
+                          r"Windows(?: operating systems)?\."
+                          r"|\bon Windows applications that indirectly depend on the CreateProcess function\b")
 
 
 def windows_only(description):
