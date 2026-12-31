@@ -612,7 +612,9 @@ class WindowsOnly(unittest.TestCase):
         for text in ("On Windows, PHP's filesystem and stream APIs do not reject reserved device names",
                      "On Windows systems, the logger run by the updater deletes a file",
                      "A crash. *This bug only affects Firefox on Windows. Other operating systems are unaffected.*",
-                     "Note: this issue only affects Windows. Other operating systems are not affected."):
+                     "Note: this issue only affects Windows. Other operating systems are not affected.",
+                     "A command inject vulnerability allows an attacker to perform command injection on Windows applications that "
+                     "indirectly depend on the CreateProcess function when the specific conditions are satisfied."):
             self.assertTrue(cve2feed.windows_only(text), text)
         for text in ("This issue only affects Windows and macOS.", "On Windows and Linux, a heap overflow",
                      "A buffer overflow in the parser, also reproducible on Windows.", "", None):
