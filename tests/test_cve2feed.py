@@ -262,6 +262,25 @@ class UbuntuOrder(unittest.TestCase):
         self.assertEqual(["CVE-new", "CVE-open", "CVE-settled"], asked)
 
 
+class UbuntuEmptyAnswer(unittest.TestCase):
+    """An empty answer of the Ubuntu tracker for a product Debian packages is asked again after two days."""
+
+    def test_empty_answer_of_a_packaged_product_is_not_settled(self):
+        checked = (datetime.now(timezone.utc) - timedelta(days=3)).strftime("%Y-%m-%d")
+        empty = {"checked": checked, "sources": {}, "relation": cve2feed.UBUNTU_RELATION}
+        packaged = cve("medium", {"apache:http_server": [["2.4.0", "2.4.59", None]]})
+        packaged.update(ubuntu=dict(empty), debian={"sources": {"apache2": {"trixie": ["released", "2.4.59-1"]}}})
+        unknown = cve("medium", {"vendor:widget": [["1.0", "2.0", None]]})
+        unknown.update(ubuntu=dict(empty))
+        asked = []
+        original, cve2feed.ubuntu_lookup = cve2feed.ubuntu_lookup, lambda cid, found: asked.append(cid)
+        try:
+            cve2feed.refresh_ubuntu({"cves": {"CVE-packaged": packaged, "CVE-unknown": unknown}}, 10, workers=1)
+        finally:
+            cve2feed.ubuntu_lookup = original
+        self.assertEqual(["CVE-packaged"], asked)
+
+
 class Overrides(unittest.TestCase):
     """The NVD gives one range for what a vendor fixed per release series: data/overrides.json corrects it."""
 

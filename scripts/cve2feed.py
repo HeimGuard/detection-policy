@@ -977,6 +977,11 @@ def refresh_ubuntu(state, limit, workers=8):
             age = (today - datetime.strptime(ubuntu["checked"], "%Y-%m-%d").date()).days
             settled = all(status in ("released", "not-affected", "ignored") for rel in ubuntu["sources"].values()
                           for status, _ in rel.values())
+            # An empty answer is not a settled one where Debian packages the product: the tracker had nothing that day (or not
+            # yet), and for two weeks the fixed package of a device was judged by the versions of the project only
+            # (apache2 2.4.52-1ubuntu4.29 "not yet assessed" for CVE-2024-24795, fixed by Ubuntu in ...4.9).
+            if not ubuntu["sources"] and (entry.get("debian") or {}).get("sources"):
+                settled = False
             interval = 14 if settled else 2
             if age < interval:
                 continue
